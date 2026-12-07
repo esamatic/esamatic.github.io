@@ -213,7 +213,7 @@ button:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}button:dis
     <div>
       <p>Painovoimaa ei ole vain maapallolla. <b>Aurinko ja maapallo vetävät toisiaan puoleensa</b>, ja siksi maapallo kiertää Aurinkoa.</p>
       <p>Maapallo liikkuu koko ajan hurjaa vauhtia eteenpäin. Painovoima kääntää sen suuntaa vähän kerrallaan, joten maapallo kulkee ympyrää. Se on vähän kuin pyörittäisit narun päässä palloa: naru vetää palloa keskelle päin, ja pallo kiertää.</p>
-      <p>Kokeile: kun painovoima sammuu, maapallo lähtee suoraan eteenpäin avaruuteen.</p>
+      <p>Kokeile: kun painovoima sammuu, maapallo ja Kuu lähtevät suoraan eteenpäin avaruuteen, kumpikin omaan suuntaansa.</p>
       <p>Samasta syystä <b>Kuu kiertää maapalloa</b>: maapallo ja Kuu vetävät toisiaan puoleensa.</p>
       <div class="key">Painovoiman ansiosta maapallo kiertää Aurinkoa ja Kuu kiertää maapalloa.</div>
     </div>
@@ -236,7 +236,7 @@ details[open] summary::after{content:"Piilota"}details p{margin:.6em 0 0}
   <p>Mieti ensin itse, avaa sitten vastaus.</p>
   <div class="cards">
     <details><summary>1. Mitä tarkoittaa energia?</summary><p>Energia tarkoittaa <b>kykyä tehdä työtä</b>.</p></details>
-    <details><summary>2a. Mihin kappaleet tarvitsevat energiaa?</summary><p>Kappaleet tarvitsevat energiaa, <b>jotta ne voivat liikkua</b>.</p></details>
+    <details><summary>2a. Mihin kappaleet tarvitsevat energiaa?</summary><p>Kappaleet tarvitsevat energiaa, <b>jotta ne voivat liikkua</b>.</p><p style="font-size:15px;color:var(--soft)">Tarkemmin sanottuna energiaa tarvitaan, kun kappale lähtee liikkeelle tai sen vauhti kasvaa. Maan päällä kitka ja ilma hidastavat liikettä, joten liikkeen jatkumiseen tarvitaan koko ajan lisää energiaa. Avaruudessa mikään ei hidasta, joten siellä liike jatkuu ilman lisäenergiaa. Kokeile kohtaa 4!</p></details>
     <details><summary>2b. Minkä avulla kappaleet voivat liikuttaa toisia kappaleita?</summary><p><b>Voiman avulla.</b> Voiman pitää olla riittävän suuri.</p></details>
     <details><summary>2c. Mitä on painovoima?</summary><p>Painovoima on voima, jolla <b>maapallo vetää puoleensa</b> tavaroita.</p></details>
     <details><summary>3. Missä tilanteissa huomaat maapallon painovoiman?</summary><p>Esimerkiksi kun pudotat jotain, kun hyppäät ja tulet alas, kun sade sataa, kun laskeudut pulkalla mäkeä alas tai kun omena putoaa puusta.</p></details>
@@ -318,26 +318,32 @@ $('#globePeople').innerHTML=[0,90,180,270].map((d,i)=>`<g transform="rotate(${d}
 /* 4. Kiertorata */
 const cv=$('#orb'),ctx=cv.getContext('2d');let W=0,H=0;
 const ro=new ResizeObserver(()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)});ro.observe(cv);
-let a=-Math.PI/2,b=0,grav=true,ex=0,ey=0,vx=0,vy=0,trail=[],gone=false;
+let a=-Math.PI/2,b=0,grav=true,ex=0,ey=0,vx=0,vy=0,mx=0,my=0,mvx=0,mvy=0,trail=[],mtrail=[],gone=false;
+const out=(x,y)=>x<-60||x>W+60||y<-60||y>H+60;
 function arrow(x,y,dx,dy,c){const L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx-ux*8,y+dy-uy*8);ctx.stroke();
   ctx.beginPath();ctx.moveTo(x+dx,y+dy);ctx.lineTo(x+dx-ux*14-uy*8,y+dy-uy*14+ux*8);ctx.lineTo(x+dx-ux*14+uy*8,y+dy-uy*14-ux*8);ctx.fill()}
 function label(t,x,y){ctx.fillStyle='#f1ecfa';ctx.font='800 14px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText(t,x,y)}
 function frame(){requestAnimationFrame(frame);if(!W)return;const cx=W/2,cy=H/2,r=Math.min(W,H)*.36,w=.006,sr=Math.max(22,r*.24);
-  if(grav){a+=w;ex=cx+r*Math.cos(a);ey=cy+r*Math.sin(a);vx=-r*w*Math.sin(a);vy=r*w*Math.cos(a)}else if(!gone){ex+=vx;ey+=vy;if(ex<-60||ex>W+60||ey<-60||ey>H+60){gone=true;$('#orbMsg').textContent='Maapallo lensi pois avaruuteen! Ilman painovoimaa se ei pysy Auringon luona. Paina Aloita alusta.'}}
-  b+=.045;trail.push([ex,ey]);if(trail.length>150)trail.shift();
+  const mw=.045,md=30;
+  if(grav){a+=w;b+=mw;ex=cx+r*Math.cos(a);ey=cy+r*Math.sin(a);vx=-r*w*Math.sin(a);vy=r*w*Math.cos(a);
+    mx=ex+md*Math.cos(b);my=ey+md*Math.sin(b);mvx=vx-md*mw*Math.sin(b);mvy=vy+md*mw*Math.cos(b)}
+  else if(!gone){ex+=vx;ey+=vy;mx+=mvx;my+=mvy;mtrail.push([mx,my]);if(mtrail.length>150)mtrail.shift();
+    if(out(ex,ey)&&out(mx,my)){gone=true;$('#orbMsg').textContent='Maapallo ja Kuu lensivät pois avaruuteen, kumpikin omaan suuntaansa! Ilman painovoimaa mikään ei pidä niitä yhdessä. Paina Aloita alusta.'}}
+  trail.push([ex,ey]);if(trail.length>150)trail.shift();
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<60;i++){ctx.fillRect((i*137.5)%W,(i*71.3+i*i)%H,1.5,1.5)}
   if(grav){ctx.setLineDash([4,8]);ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.setLineDash([])}
   ctx.strokeStyle='rgba(108,192,239,.5)';ctx.lineWidth=3;ctx.beginPath();trail.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
+  ctx.strokeStyle='rgba(207,203,216,.45)';ctx.lineWidth=2;ctx.beginPath();mtrail.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
   const g=ctx.createRadialGradient(cx,cy,sr*.2,cx,cy,sr*1.6);g.addColorStop(0,'#fff4b0');g.addColorStop(.45,'#ffc83a');g.addColorStop(.62,'rgba(255,150,40,.5)');g.addColorStop(1,'rgba(255,120,40,0)');
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,sr*1.6,0,7);ctx.fill();label('Aurinko',cx,cy+sr+26);
-  if(!gone){const dx=cx-ex,dy=cy-ey,L=Math.hypot(dx,dy);if(grav)arrow(ex,ey,dx/L*44,dy/L*44,'#ffd45a');const vl=Math.hypot(vx,vy)||1;arrow(ex,ey,vx/vl*44,vy/vl*44,'#6cc0ef');
-    const mx=ex+30*Math.cos(b),my=ey+30*Math.sin(b);ctx.fillStyle='#cfcbd8';ctx.beginPath();ctx.arc(mx,my,5,0,7);ctx.fill();
+  if(!gone&&!out(ex,ey)){const dx=cx-ex,dy=cy-ey,L=Math.hypot(dx,dy);if(grav)arrow(ex,ey,dx/L*44,dy/L*44,'#ffd45a');const vl=Math.hypot(vx,vy)||1;arrow(ex,ey,vx/vl*44,vy/vl*44,'#6cc0ef');
     ctx.fillStyle='#3a86c8';ctx.beginPath();ctx.arc(ex,ey,13,0,7);ctx.fill();ctx.fillStyle='#5ea844';ctx.beginPath();ctx.arc(ex-4,ey-3,5,0,7);ctx.arc(ex+5,ey+4,4,0,7);ctx.fill();
-    label('Maa',ex,ey-22);label('Kuu',mx,my+20)}}
+    label('Maa',ex,ey-22)}
+  if(!gone&&!out(mx,my)){ctx.fillStyle='#cfcbd8';ctx.beginPath();ctx.arc(mx,my,5,0,7);ctx.fill();label('Kuu',mx,my+20)}}
 requestAnimationFrame(frame);
-$('#gravBtn').onclick=()=>{if(!grav)return;grav=false;$('#gravBtn').disabled=true;$('#orbMsg').textContent='Painovoima sammui! Nyt mikään ei käännä maapallon suuntaa, joten se jatkaa suoraan eteenpäin.'};
-$('#orbReset').onclick=()=>{grav=true;gone=false;trail=[];$('#gravBtn').disabled=false;$('#orbMsg').textContent='Painovoima on taas päällä, ja maapallo kiertää Aurinkoa.'};
+$('#gravBtn').onclick=()=>{if(!grav)return;grav=false;$('#gravBtn').disabled=true;$('#orbMsg').textContent='Painovoima sammui! Nyt mikään ei käännä maapallon eikä Kuun suuntaa, joten kumpikin jatkaa suoraan eteenpäin.'};
+$('#orbReset').onclick=()=>{grav=true;gone=false;trail=[];mtrail=[];$('#gravBtn').disabled=false;$('#orbMsg').textContent='Painovoima on taas päällä, ja maapallo kiertää Aurinkoa.'};
 
 /* Tietovisa */
 const Q=[
