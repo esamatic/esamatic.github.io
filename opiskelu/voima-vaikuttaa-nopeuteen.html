@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voima vaikuttaa nopeuteen</title>
+<meta name="claude:search" content="Interaktiivinen oppimissivu neljäsluokkalaiselle ympäristötiedon kappaleesta Voima vaikuttaa nopeuteen. Oppilas laskee matkan nopeudesta ja ajasta, kisauttaa eläimiä, näkee tasaisen, kiihtyvän ja hidastuvan liikkeen sekä painovoiman vaikutuksen mäessä, ja tekee lopuksi pienen visan. Värikäs, violetti ja aurinkoinen ulkoasu pyöräilyaiheella.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lämmin, leikkisä mutta selkeä opettaja; yksi asia kerrallaan.
+   IDEA: puistorata, jossa pyöräilijä liikkuu – jokainen käsite nähdään liikkeenä.
+   PICTURE: tie, jolla pyöräilijä etenee; mäkikuva, jossa voimanuolet ja "joka sekunti" -haamut.
+   COLOUR and TYPE: kirjan violetti päävärinä, aurinkokeltainen korostus, koralli voimille; Baloo 2 + Nunito.
+   LAYOUT: täysleveät kaistat, ylhäällä laskuri; sitten eläinkisa, liike, voima, muista ja visa. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf9ff,#17122a);--ink:light-dark(#22183d,#f1ecff);--soft:light-dark(#5a4d7a,#c4b8e6);--pur:light-dark(#6b3fa0,#a77de0);--pur2:light-dark(#efe7fb,#251c40);--sun:#ffc83d;--cor:light-dark(#e2553f,#ff7a63);--grn:light-dark(#2f9e5b,#4fc77f);--card:light-dark(#fff,#211938);--line:light-dark(#ddd2f0,#3a2e5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px);color:var(--pur)}h3{font-size:22px}
+p{max-width:66ch;margin:.4em 0 .8em}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--pur);background:var(--card);color:var(--pur);cursor:pointer}
+button[aria-pressed=true],button.on{background:var(--pur);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.big{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(40px,7vw,64px);line-height:1}
+.tip{background:var(--pur2);border-radius:14px;padding:14px 18px;margin-top:14px}
+.tip b{color:var(--pur)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bike"><circle cx="12" cy="40" r="10" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="50" cy="40" r="10" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M12 40 L26 24 L44 24 L50 40 M26 24 L32 40 L44 24 M44 24 L42 17 L48 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M30 22 L38 6 L46 18" fill="none" stroke="#e2553f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="2" r="6" fill="#ffc83d"/></g>
+<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+</defs></svg>
+
+<style>
+.hero{background:var(--pur);color:#fff;padding-bottom:clamp(36px,5vw,70px)}
+.hero h1{font-size:clamp(34px,5.5vw,52px)}
+.hero .lead{font-size:19px;color:#efe6ff}
+.words{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}
+.words span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-weight:800}
+.calc{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 14px 0 rgba(0,0,0,.18)}
+.calc-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.ctrl label{display:block;font-weight:800;margin-top:10px}
+.ctrl input{width:100%;accent-color:var(--pur);height:32px}
+.ctrl output{font-family:"Baloo 2";font-size:26px;color:var(--pur)}
+.res{text-align:center;background:var(--pur2);border-radius:18px;padding:18px}
+.res .big{color:var(--cor)}
+.formula{font-weight:800;margin-top:6px;font-size:18px}
+.road{position:relative;height:120px;margin:26px 4px 4px;background:linear-gradient(#9fd99a 0 52%,#5b5566 52% 100%);border-radius:14px;overflow:hidden}
+:root[data-theme=dark] .road{background:linear-gradient(#2c5a3a 0 52%,#3a3546 52% 100%)}
+.road::after{content:"";position:absolute;left:0;right:0;top:76%;border-top:3px dashed #fff8}
+.rider{position:absolute;bottom:32px;left:0;width:64px;color:#22183d;transform:translateX(-50%);transition:left .9s cubic-bezier(.3,.7,.3,1)}
+.flag{position:absolute;top:6px;transform:translateX(-50%);font-weight:800;font-size:13px;background:var(--sun);color:#22183d;border-radius:8px;padding:1px 7px;white-space:nowrap;transition:left .9s}
+.ticks{position:relative;height:24px;margin:0 4px;font-size:13px;color:var(--soft)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:600px){.calc-top{grid-template-columns:minmax(0,1fr)}.rider{width:44px}}
+</style>
+<header class="band hero"><div class="wrap">
+<h1>Voima vaikuttaa nopeuteen</h1>
+<p class="lead">Kappale 14. Liikuttele liukusäätimiä ja katso, mitä tapahtuu. Kun näet asian, se jää mieleen!</p>
+<div class="words" aria-label="Tärkeät sanat"><span>nopeus</span><span>tasainen liike</span><span>muuttuva liike</span><span>painovoima</span><span>voima ja energia</span></div>
+<div class="calc">
+<h3>1. Nopeus kertoo, kuinka pitkä matka kuljetaan tietyssä ajassa</h3>
+<div class="calc-top">
+<div class="ctrl">
+<label for="v">Pyöräilijän nopeus: <output id="vo">20 km/h</output></label>
+<input id="v" type="range" min="5" max="40" step="5" value="20">
+<label for="t">Pyöräilyaika: <output id="to">1 tunti</output></label>
+<input id="t" type="range" min="1" max="3" step="1" value="1">
+</div>
+<div class="res" aria-live="polite"><div>Pyöräilijä etenee</div><div class="big" id="d">20 km</div><div class="formula" id="f">20 km/h × 1 h = 20 km</div></div>
+</div>
+<div class="road" id="road"><svg class="rider" id="rider" viewBox="-2 -8 66 60"><use href="#bike"/></svg></div>
+<div class="ticks" id="ticks"></div>
+<div class="tip"><b>km/h</b> luetaan ”kilometriä tunnissa”. 20 km/h tarkoittaa, että yhdessä tunnissa edetään 20 kilometriä. Kahdessa tunnissa samalla vauhdilla edetään kaksi kertaa niin pitkälle: 40 km. Keltaiset liput näyttävät, missä pyöräilijä on kunkin tunnin kohdalla.</div>
+</div>
+</div></header>
+
+<style>
+.race{display:grid;gap:14px;margin-top:16px}
+.lane{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.lane-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lane select{font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+.bar{height:34px;background:var(--pur2);border-radius:10px;margin-top:10px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:10px;transition:width .8s}
+.bar b{position:absolute;right:10px;top:4px;font-size:17px}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.win{font-weight:800;font-size:20px;margin-top:12px;min-height:1.6em}
+.speeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.speeds div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.speeds strong{display:block;font-family:"Baloo 2";font-size:26px;color:var(--pur);line-height:1.1}
+.note{font-size:13px;color:var(--soft)}
+</style>
+<section class="band"><div class="wrap">
+<h2>2. Eläinkisa: kuka etenee pisimmälle?</h2>
+<p>Kirjan kaaviossa on eläinten ennätysnopeuksia. Kuljettu matka riippuu <b>sekä nopeudesta että ajasta</b>. Hidaskin voi päästä pitkälle, jos se liikkuu kauan.</p>
+<div class="speeds" id="speeds"></div>
+<p class="note">Nopeudet ovat noin-arvoja. Muuttohaukka saavuttaa huippunopeutensa syöksyessään alas.</p>
+<div class="presets"><button data-p="a">Tehtävä 4a</button><button data-p="b">Tehtävä 4b</button></div>
+<div class="race" id="race"></div>
+<div class="win" id="win" aria-live="polite"></div>
+</div></section>
+
+<style>
+.motion{background:var(--pur2)}
+.modes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.fig{position:relative;background:var(--card);border-radius:20px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-weight:700;font-size:15px}
+.legend span::before{content:"";display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.explain{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:16px}
+.speedo{background:var(--card);border-radius:18px;padding:16px;text-align:center}
+.speedo .big{color:var(--pur)}
+@media(max-width:700px){.explain{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band motion"><div class="wrap">
+<h2>3. Liike voi olla tasaista tai muuttuvaa</h2>
+<p><b>Tasainen liike:</b> nopeus pysyy samana. <b>Muuttuva liike:</b> nopeus kiihtyy (kasvaa) tai hidastuu (pienenee). Valitse maasto ja paina ”Aja”. Haalea pyöräilijä jää jälkeen joka sekunti. Katso, kasvavatko välit, pienenevätkö ne vai pysyvätkö samoina.</p>
+<div class="modes" role="group" aria-label="Maasto">
+<button data-m="flat" aria-pressed="true">Tasainen tie</button><button data-m="down" aria-pressed="false">Alamäki</button><button data-m="up" aria-pressed="false">Ylämäki</button><button id="go" class="on">▶ Aja</button>
+</div>
+<div class="fig"><svg id="hill" viewBox="0 0 640 300" role="img" aria-label="Pyöräilijä mäessä ja voimanuolet"></svg></div>
+<div class="legend"><span style="--c:var(--pur)">pyöräilijän polkemisvoima</span><span style="--c:var(--grn)">painovoiman vaikutus liikkeeseen</span><span style="--c:#8a8199">painovoima vetää alaspäin</span></div>
+<div class="explain">
+<div id="mtext"></div>
+<div class="speedo" aria-live="polite"><div>Nopeus nyt</div><div class="big" id="sp">0</div><div>km/h</div><div id="kind" style="font-weight:800;margin-top:6px"></div></div>
+</div>
+</div></section>
+
+<style>
+.energy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:14px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.meter{height:30px;border-radius:10px;background:var(--pur2);overflow:hidden;margin:6px 0 12px}
+.meter i{display:block;height:100%;transition:width .6s}
+.forces{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){.energy{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+<h2>4. Suurempi voima kasvattaa nopeutta, mutta vie energiaa</h2>
+<p>Tasaisella tiellä pyöräilijä kiihdyttää polkemalla <b>voimakkaammin</b>. Kova polkeminen kuluttaa kuitenkin enemmän energiaa, ja silloin väsyy nopeammin. Kokeile, millä voimalla pääsee pisimmälle ennen kuin jaksaminen loppuu.</p>
+<div class="energy">
+<div class="panel">
+<h3>Kuinka kovaa poljet?</h3>
+<div class="forces" id="forces" role="group" aria-label="Polkemisvoima"></div>
+<p style="margin-top:14px">Nopeus</p><div class="meter"><i id="mv" style="background:var(--pur)"></i></div>
+<p>Energiaa kuluu tunnissa</p><div class="meter"><i id="me" style="background:var(--cor)"></i></div>
+<p class="note">Luvut ovat keksitty esimerkki, joka näyttää ilmiön.</p>
+</div>
+<div class="panel" aria-live="polite">
+<h3>Jaksat polkea</h3><div class="big" id="hrs" style="color:var(--cor)"></div>
+<h3 style="margin-top:14px">Pääset yhteensä</h3><div class="big" id="km" style="color:var(--grn)"></div>
+<p id="etext"></p>
+</div>
+</div>
+<div class="tip">Siksi <b>pitkillä matkoilla</b> kannattaa pyöräillä tai kävellä rauhallisemmin: hitaammalla vauhdilla energia riittää matkan loppuun asti. Juokseminen on nopeampaa, mutta siinä väsyy pian.</div>
+</div></section>
+
+<style>
+.remember{background:var(--sun);color:#22183d}
+.remember h2{color:#22183d}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.cards div{background:#fff8e0;border-radius:16px;padding:16px;font-weight:700;box-shadow:0 5px 0 #0002}
+.cards b{display:block;font-family:"Baloo 2";font-size:22px;color:#6b3fa0}
+</style>
+<section class="band remember"><div class="wrap">
+<h2>Muista nämä kokeeseen</h2>
+<div class="cards">
+<div><b>Nopeus</b>Nopeudella mitataan, kuinka pitkä matka liikutaan tietyssä ajassa. Esimerkiksi km/h.</div>
+<div><b>Liikkeen lajit</b>Liike voi olla tasaista, kiihtyvää tai hidastuvaa. Kiihtyvä ja hidastuva ovat muuttuvaa liikettä.</div>
+<div><b>Painovoima</b>Painovoima vetää alaspäin. Se kiihdyttää liikettä alamäessä ja hidastaa ylämäessä.</div>
+<div><b>Voima ja energia</b>Suurempi voima kasvattaa nopeutta. Suurempi nopeus kuluttaa enemmän energiaa.</div>
+</div>
+</div></section>
+
+<style>
+.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts button{text-align:left;border-color:var(--line);color:var(--ink);font-weight:700}
+.opts button.ok{background:var(--grn);border-color:var(--grn);color:#fff}
+.opts button.no{background:var(--cor);border-color:var(--cor);color:#fff}
+.fb{margin-top:8px;font-weight:700;min-height:1.4em}
+.score{font-family:"Baloo 2";font-size:26px;color:var(--pur);margin-top:16px}
+</style>
+<section class="band"><div class="wrap">
+<h2>Testaa itsesi</h2>
+<p>Valitse vastaus. Jos menee väärin, lue selitys ja kokeile uudelleen.</p>
+<div id="quiz"></div>
+<div class="score" id="score" aria-live="polite"></div>
+<button id="reset" style="margin-top:10px">Aloita visa alusta</button>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 1. Laskuri */
+const MAX=120;
+$('ticks').innerHTML=[0,20,40,60,80,100,120].map(k=>`<span style="left:${k/MAX*100}%">${k} km</span>`).join('');
+function calc(){
+  const v=+$('v').value,t=+$('t').value,d=v*t;
+  $('vo').textContent=v+' km/h';$('to').textContent=t+(t==1?' tunti':' tuntia');
+  $('d').textContent=d+' km';$('f').textContent=`${v} km/h × ${t} h = ${d} km`;
+  const road=$('road');road.querySelectorAll('.flag').forEach(e=>e.remove());
+  for(let h=1;h<=t;h++){const f=document.createElement('div');f.className='flag';f.style.left=Math.min(96,Math.max(4,v*h/MAX*100))+'%';f.textContent=h+' h';road.appendChild(f)}
+  $('rider').style.left=Math.max(5,d/MAX*100)+'%';
+}
+$('v').oninput=calc;$('t').oninput=calc;calc();
+
+/* 2. Eläinkisa */
+const A=[{n:'muuttohaukka',v:390,c:'var(--grn)'},{n:'gepardi',v:120,c:'var(--cor)'},{n:'purjekala',v:110,c:'#5b7bb5'},{n:'ihminen',v:44,c:'#e0a040'}];
+$('speeds').innerHTML=A.map(a=>`<div>${a.n}<strong>${a.v} km/h</strong></div>`).join('');
+let lanes=[{a:3,h:2},{a:2,h:1}];
+function race(){
+  const ds=lanes.map(l=>A[l.a].v*l.h),mx=Math.max(...ds,1);
+  $('race').innerHTML=lanes.map((l,i)=>`<div class="lane"><div class="lane-h"><select data-i="${i}" data-k="a" aria-label="Eläin ${i+1}">${A.map((a,j)=>`<option value="${j}"${j==l.a?' selected':''}>${a.n}</option>`).join('')}</select><span>liikkuu</span><select data-i="${i}" data-k="h" aria-label="Aika ${i+1}">${[1,2,3].map(h=>`<option value="${h}"${h==l.h?' selected':''}>${h} ${h==1?'tunnin':'tuntia'}</option>`).join('')}</select></div><div class="bar"><i style="width:${ds[i]/mx*100}%;background:${A[l.a].c}"></i><b>${A[l.a].v} × ${l.h} = ${ds[i]} km</b></div></div>`).join('');
+  const w=ds[0]===ds[1]?'Tasapeli!':`Pidemmälle etenee: ${A[lanes[ds[0]>ds[1]?0:1].a].n}!`;
+  $('win').textContent=w;
+}
+$('race').addEventListener('change',e=>{const s=e.target;lanes[+s.dataset.i][s.dataset.k]=+s.value;race()});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{lanes=b.dataset.p=='a'?[{a:3,h:2},{a:2,h:1}]:[{a:2,h:3},{a:0,h:1}];race()});
+race();
+
+/* 3. Mäki */
+const M={
+ flat:{ang:0,pos:t=>70*t,kind:'Tasainen liike',txt:'<h3>Tasainen tie</h3><p>Kun pyöräilijä polkee tasaisesti tasaisella tiellä, <b>nopeus pysyy samana</b>. Haamujen välit ovat yhtä pitkiä: joka sekunti kuljetaan yhtä pitkä matka. Tämä on <b>tasaista liikettä</b>.</p>'},
+ down:{ang:12,pos:t=>25*t+9*t*t,kind:'Kiihtyvä liike',txt:'<h3>Alamäki</h3><p>Painovoima vetää pyöräilijää alaspäin. Alamäessä painovoima ja polkeminen vaikuttavat <b>samaan suuntaan</b>, joten vauhti <b>kiihtyy</b>. Haamujen välit kasvavat. Tämä on muuttuvaa liikettä.</p>'},
+ up:{ang:-12,pos:t=>125*t-10*t*t,kind:'Hidastuva liike',txt:'<h3>Ylämäki</h3><p>Ylämäessä polkemisen voima ja painovoima vaikuttavat <b>vastakkaisiin suuntiin</b>. Painovoima jarruttaa, joten vauhti <b>hidastuu</b>. Haamujen välit pienenevät. Tämäkin on muuttuvaa liikettä.</p>'}
+};
+let mode='flat',anim=0;
+const X0=60,T=6,K=0.25; // K: kuvan yksikkö -> km/h esitykseen
+function hill(tNow){
+  const m=M[mode],cy=mode=='down'?110:mode=='up'?230:180;
+  let g=`<rect width="640" height="300" fill="var(--card)"/>`;
+  g+=`<g transform="rotate(${m.ang} ${X0} ${cy})">`;
+  g+=`<rect x="-200" y="${cy+40}" width="1100" height="300" fill="#9fd99a" opacity=".55"/><line x1="-200" y1="${cy+40}" x2="900" y2="${cy+40}" stroke="#5b5566" stroke-width="8"/>`;
+  for(let s=0;s<=Math.floor(tNow);s++){const x=X0+m.pos(s);g+=`<use href="#bike" x="${x-30}" y="${cy-12}" style="color:var(--soft)" opacity=".28"/><text x="${x}" y="${cy+66}" text-anchor="middle" font-size="13" fill="var(--soft)">${s} s</text>`;}
+  const x=X0+m.pos(tNow);
+  g+=`<g style="color:var(--ink)"><use href="#bike" x="${x-30}" y="${cy-12}"/></g>`;
+  g+=`<line x1="${x+34}" y1="${cy+4}" x2="${x+104}" y2="${cy+4}" stroke="var(--pur)" stroke-width="8" marker-end="url(#ah)"/>`;
+  if(mode=='down')g+=`<line x1="${x+34}" y1="${cy+22}" x2="${x+94}" y2="${cy+22}" stroke="var(--grn)" stroke-width="8" marker-end="url(#ah)"/>`;
+  if(mode=='up')g+=`<line x1="${x-8}" y1="${cy+22}" x2="${x-68}" y2="${cy+22}" stroke="var(--grn)" stroke-width="8" marker-end="url(#ah)"/>`;
+  g+=`<g transform="rotate(${-m.ang} ${x+20} ${cy+20})"><line x1="${x+20}" y1="${cy+20}" x2="${x+20}" y2="${cy+80}" stroke="#8a8199" stroke-width="6" marker-end="url(#ah)"/></g>`;
+  g+=`</g>`;
+  $('hill').innerHTML=g;
+  const v=(m.pos(tNow+.01)-m.pos(tNow))/.01*K;
+  $('sp').textContent=Math.round(v);
+}
+function setMode(m){mode=m;cancelAnimationFrame(anim);document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));$('mtext').innerHTML=M[m].txt;$('kind').textContent=M[m].kind;hill(T)}
+function go(){cancelAnimationFrame(anim);if(reduce){hill(T);return}const s=performance.now();const step=n=>{const t=Math.min(T,(n-s)/700);hill(t);if(t<T)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);go()});
+$('go').onclick=go;setMode('flat');
+
+/* 4. Voima ja energia */
+const F=[{n:'Kevyesti',v:12,h:6},{n:'Rauhallisesti',v:16,h:3.5},{n:'Reippaasti',v:20,h:2},{n:'Kovaa',v:25,h:1},{n:'Täysillä',v:30,h:.5}];
+let fi=1;
+$('forces').innerHTML=F.map((f,i)=>`<button data-f="${i}" aria-pressed="${i==fi}">${f.n}</button>`).join('');
+function energy(){
+  const f=F[fi],km=Math.round(f.v*f.h);
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f==fi));
+  $('mv').style.width=f.v/30*100+'%';$('me').style.width=(1/f.h)/2*100+'%';
+  const hh=f.h>=1?String(f.h).replace('.',',')+' tuntia':'puoli tuntia';
+  $('hrs').textContent=hh;$('km').textContent=km+' km';
+  $('etext').textContent=fi==0?'Hitaasti pääset pisimmälle, mutta matkaan menee kauan.':fi>=3?'Vauhti on kova, mutta energia loppuu nopeasti ja matka jää lyhyeksi.':'Kun voimaa käytetään maltillisesti, energia riittää pitkälle.';
+}
+$('forces').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fi=+b.dataset.f;energy()}});energy();
+
+/* 5. Visa */
+const Q=[
+ ['Mitä nopeus kertoo?',['Kuinka pitkä matka kuljetaan tietyssä ajassa','Kuinka painava liikkuja on','Kuinka monta kertaa pyörä pyörähtää'],0,'Nopeus = kuinka pitkä matka tietyssä ajassa, esim. km/h.'],
+ ['Pyöräilijä ajaa 15 km/h kaksi tuntia. Kuinka pitkälle hän etenee?',['17 km','30 km','15 km'],1,'Joka tunti 15 km, kahdessa tunnissa 15 + 15 = 30 km.'],
+ ['Mitä on tasainen liike?',['Nopeus kasvaa koko ajan','Nopeus pysyy samana','Liikutaan vain tasaisella maalla'],1,'Tasaisessa liikkeessä nopeus ei muutu.'],
+ ['Mitä on muuttuva liike?',['Nopeus kiihtyy tai hidastuu','Liikkuja vaihtaa kulkuvälinettä','Nopeus pysyy samana'],0,'Muuttuvassa liikkeessä nopeus kasvaa tai pienenee.'],
+ ['Miksi pyöräilijän vauhti hidastuu ylämäessä?',['Pyörä painaa vähemmän','Painovoima vaikuttaa vastakkaiseen suuntaan kuin polkeminen','Ilma loppuu'],1,'Painovoima vetää alaspäin, ja ylämäessä se jarruttaa liikettä.'],
+ ['Miten pyöräilijä voi kiihdyttää nopeuttaan tasaisella tiellä?',['Polkemalla voimakkaammin','Polkemalla hitaammin','Lopettamalla polkemisen'],0,'Suurempi voima kasvattaa nopeutta.'],
+ ['Miksi pitkällä matkalla kannattaa pyöräillä rauhallisemmin?',['Silloin tie on lyhyempi','Suurempi voima vaatii enemmän energiaa, ja väsyy nopeammin','Painovoima katoaa'],1,'Rauhallisella vauhdilla jaksaa matkan loppuun asti.'],
+ ['Kumpi etenee pidemmälle: ihminen 2 tunnissa vai purjekala 1 tunnissa?',['Ihminen','Purjekala'],1,'Ihminen noin 44 × 2 = 88 km, purjekala noin 110 km.'],
+ ['Kuinka kauan valolla kestää tulla Auringosta maapallolle?',['Noin 8 minuuttia','Noin 8 päivää','Noin 8 sekuntia'],0,'Valo on nopeinta mitä on: noin 300 000 km sekunnissa. Silti matka Auringosta kestää noin 8 minuuttia, koska Aurinko on niin kaukana.']
+];
+let got=new Set();
+function quiz(){
+  got=new Set();$('score').textContent='';
+  $('quiz').innerHTML=Q.map((q,i)=>`<div class="q"><h3>${i+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`).join('');
+}
+$('quiz').addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]');if(!b)return;const i=+b.dataset.q,o=+b.dataset.o,q=Q[i];
+  if(o===q[2]){b.className='ok';$('fb'+i).textContent='Oikein! '+q[3];b.parentNode.querySelectorAll('button').forEach(x=>x.disabled=true);got.add(i)}
+  else{b.className='no';$('fb'+i).textContent='Ei aivan. Mieti vielä ja kokeile toista vaihtoehtoa.'}
+  $('score').textContent=`Oikein ratkaistu: ${got.size} / ${Q.length}`+(got.size==Q.length?' – mahtavaa, olet valmis kokeeseen!':'');
+});
+$('reset').onclick=quiz;quiz();
+}
+</script>
+</body>
+</html>
