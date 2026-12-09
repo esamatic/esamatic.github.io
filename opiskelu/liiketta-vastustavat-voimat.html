@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liikettä vastustavat voimat</title>
+<meta name="claude:search" content="Interaktiivinen oppimissivu neljännen luokan ympäristötietoon: liikettä vastustavat voimat eli kitka, ilmanvastus ja veden vastus. Oppilas liu'uttaa kiekkoa eri pinnoilla, hankaa käsiä, säätää pyöräilijän nopeutta ja asentoa, pudottaa paperia ja lajittelee esimerkkejä. Lopussa kirjan tehtävät mallivastauksineen ja harjoituskoe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kannustava, selkeä, leikkisä mutta asiallinen – 10-vuotiaalle.
+   IDEA: talvinen tutkimusvihko: jää, hiekka, tuuli ja vesi koetellaan itse.
+   PICTURE: kiekko liukuu eri pinnoilla, suurennuslasi näyttää pinnan kuopat.
+   COLOUR and TYPE: jäänsininen pää, hiekankeltainen tuki, lämmön punainen korostus; Baloo 2 + Nunito.
+   LAYOUT: yksi palsta, jokainen asia omana nauhanaan: lyhyt teksti + kokeilu. */
+:root{color-scheme:light dark;--bg:light-dark(#f7fbfe,#0e1822);--ink:light-dark(#14212e,#e8f1f8);--soft:light-dark(#4a5b6b,#a9bccb);--ice:light-dark(#1f6fb2,#5fb0ef);--iceP:light-dark(#dcEEFb,#16304a);--sand:light-dark(#e2b84f,#d9b25a);--sandP:light-dark(#fbf1d6,#2e2814);--hot:light-dark(#d9452b,#ff7a5c);--card:light-dark(#ffffff,#152433);--line:light-dark(#cfdde8,#2a3e52);--ok:light-dark(#1d7f4e,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:21px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:980px;margin:0 auto}
+p{max-width:68ch;margin:.4em 0 .8em}b{color:var(--ice)}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ice);background:var(--card);color:var(--ink);cursor:pointer}
+button.on,button.go{background:var(--ice);color:var(--bg)}button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(14px,2.5vw,24px)}
+.tip{background:var(--sandP);border-radius:14px;padding:12px 16px;margin:12px 0}
+.small{font-size:14px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:start}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--iceP)}
+.hero .q{font-size:20px;font-weight:800;max-width:60ch}
+#track{width:100%;height:auto;display:block}
+.mag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+.mag svg{width:100%;height:70px;display:block}
+.lens{font-weight:800;font-size:14px;color:var(--soft);max-width:9em}
+#puckMsg{font-weight:800;min-height:3.2em;margin:8px 0 0}
+</style>
+<header class="band hero">
+ <div class="in">
+  <p class="small">Ympäristötieto · kappale 15</p>
+  <h1>Liikettä vastustavat voimat</h1>
+  <p class="q">Jääkiekko liukuu sileällä jäällä helposti, mutta hiekalla se pysähtyy nopeasti. Miksi? Kokeile itse!</p>
+  <div class="box">
+   <div class="row" id="surf" role="group" aria-label="Valitse pinta">
+    <button data-s="ice" class="on">Jää</button><button data-s="asph">Asfaltti</button><button data-s="sand">Hiekka</button><button data-s="none">Ei kitkaa (kuvitteellinen)</button>
+   </div>
+   <svg id="track" viewBox="0 0 800 130" aria-label="Kiekon liukurata">
+    <rect id="ground" x="0" y="78" width="800" height="52" rx="10" fill="#cfe8f7"/>
+    <g id="marks"></g>
+    <ellipse id="puck" cx="40" cy="74" rx="26" ry="9" fill="#111"/>
+    <rect id="puckTop" x="14" y="62" width="52" height="12" rx="5" fill="#2b2b2b"/>
+   </svg>
+   <div class="mag"><span class="lens">Suurennuslasilla pinta näyttää tältä:</span><svg id="magSvg" viewBox="0 0 400 70" preserveAspectRatio="none"><path id="magPath" fill="#cfe8f7" stroke="currentColor" stroke-width="2"/></svg></div>
+   <p class="small" style="margin:6px 0 0">Pysähtymiskohdan merkki: sininen = jää, musta = asfaltti, ruskea = hiekka.</p>
+   <div class="row"><button class="go" id="hit">Lyö kiekkoa!</button><button id="clr">Tyhjennä merkit</button></div>
+   <p id="puckMsg" aria-live="polite">Valitse pinta ja lyö kiekkoa. Kokeile kaikkia pintoja ja vertaa, mihin kiekko pysähtyy.</p>
+  </div>
+ </div>
+</header>
+
+<style>
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.wc{min-height:150px;text-align:left;border-radius:16px;padding:16px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.wc .t{font:800 22px "Baloo 2",sans-serif;color:var(--ice)}.wc .d{display:none;font-weight:400;line-height:1.45}
+.wc.open{background:var(--iceP);border-color:var(--ice)}.wc.open .d{display:block}.wc.open .h{display:none}
+.wc .h{font-size:14px;color:var(--soft);font-weight:700}
+</style>
+<section class="band">
+ <div class="in">
+  <h2>Tärkeät sanat</h2>
+  <p>Mieti ensin itse, mitä sana tarkoittaa. Napauta sitten korttia ja tarkista.</p>
+  <div class="words" id="words"></div>
+ </div>
+</section>
+
+<style>.stop{background:var(--sandP)}</style>
+<section class="band stop">
+ <div class="in">
+  <h2>Vastustavat voimat hidastavat liikettä</h2>
+  <p>Kun lopetat polkemisen tasaisella tiellä, pyörä jatkaa hetken ja pysähtyy sitten. Syy on <b>vastustavat voimat</b>: ne hidastavat liikettä ja lopulta pysäyttävät sen.</p>
+  <p>Jos vastustavia voimia ei olisi ollenkaan, pyörä jatkaisi tasaista vauhtia <b>loputtomasti</b>. Kokeilit tätä jo yllä: valitse <i>Ei kitkaa</i>, niin kiekko ei pysähdy koskaan. Oikeassa elämässä vastustavia voimia on aina, joten niin ei käy.</p>
+  <div class="tip"><b>Kolme vastustavaa voimaa:</b> kitka (kappaleiden välillä), ilmanvastus (ilmassa) ja veden vastus (vedessä).</div>
+ </div>
+</section>
+
+<style>
+.rub{position:relative;height:200px;border-radius:16px;background:var(--iceP);touch-action:none;user-select:none;cursor:grab;overflow:hidden}
+.rub svg{position:absolute;left:50%;width:170px;height:auto;margin-left:-85px}
+#handB{top:96px}#handT{top:38px}
+.thermo{display:flex;gap:14px;align-items:flex-end}
+.tube{width:34px;height:180px;border:3px solid var(--ink);border-radius:17px;position:relative;overflow:hidden;background:var(--card);flex:none}
+#heat{position:absolute;left:0;right:0;bottom:0;height:5%;background:var(--hot);transition:height .15s}
+#heatTxt{font-weight:800;font-size:20px}
+</style>
+<section class="band">
+ <div class="in">
+  <h2>Kappaleiden välillä on kitkaa</h2>
+  <p><b>Kitka</b> on vastustava voima, joka syntyy, kun kappaleet hankaavat toisiaan. Epätasaisella pinnalla kitka on <b>suurempi</b> kuin sileällä. Siksi asfaltilla on vaikea liukua, mutta sileällä jäällä liukuu helposti pitkän matkan.</p>
+  <div class="grid2">
+   <div>
+    <h3>Kitka tekee lämpöä</h3>
+    <p>Kitka muuttaa osan liikkeen energiasta <b>lämmöksi</b>. Hankaa käsiä yhteen nopeasti: kädet lämpenevät!</p>
+    <p>Kokeile täällä: vedä ylempää kättä nopeasti edestakaisin (hiirellä tai sormella). Voit myös painaa nappia monta kertaa.</p>
+    <button id="rubBtn">Hankaa</button>
+   </div>
+   <div class="thermo">
+    <div class="rub" id="rub" style="flex:1" aria-label="Hankausalue">
+     <svg id="handB" viewBox="0 0 170 70" aria-hidden="true"><rect x="5" y="8" width="160" height="54" rx="27" fill="#e9b88f" stroke="#7a4d2b" stroke-width="3"/></svg>
+     <svg id="handT" viewBox="0 0 170 70" aria-hidden="true"><rect x="5" y="8" width="160" height="54" rx="27" fill="#f4cba6" stroke="#7a4d2b" stroke-width="3"/><path d="M40 20v30M70 18v34M100 18v34M130 20v30" stroke="#c99470" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <div><div class="tube"><div id="heat"></div></div></div>
+   </div>
+  </div>
+  <p id="heatTxt" aria-live="polite">Kädet ovat viileät.</p>
+ </div>
+</section>
+
+<style>
+.air{background:var(--iceP)}
+#bike{width:100%;height:auto;display:block;background:var(--card);border-radius:16px}
+.wind line{stroke:var(--ice);stroke-width:4;stroke-linecap:round;opacity:.55}
+.wind{animation:blow 2s linear infinite}
+@keyframes blow{from{transform:translateX(0)}to{transform:translateX(-200px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.meter{height:30px;border-radius:15px;background:var(--card);border:2px solid var(--line);overflow:hidden}
+#mFill{height:100%;width:0;background:linear-gradient(90deg,var(--sand),var(--hot));transition:width .2s}
+input[type=range]{width:100%;height:44px;accent-color:var(--ice)}
+.kmh{font:800 26px "Baloo 2",sans-serif;white-space:nowrap}
+</style>
+<section class="band air">
+ <div class="in">
+  <h2>Ilmassa on ilmanvastusta</h2>
+  <p><b>Ilmanvastus</b> on vastustava voima, joka syntyy, kun kappale törmää ilman kaasuihin. Sen tuntee esimerkiksi pyöräillessä tuulena kasvoilla, vaikka sää olisi tyyni.</p>
+  <p>Mitä <b>nopeammin</b> pyöräilee, sitä suurempi ilmanvastus on. Myös <b>ajoasento</b> vaikuttaa: kumarassa asennossa ilma osuu pienempään alaan ja pääsee helpommin ohi, joten ilmanvastus on pienempi.</p>
+  <div class="box">
+   <svg id="bike" viewBox="0 -30 400 260" aria-label="Pyöräilijä ja ilmavirta">
+    <g class="wind" id="wind"></g>
+    <g fill="none" style="stroke:var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+     <g class="wheel" id="w1"><circle cx="110" cy="180" r="45"/><path d="M110 135v90M65 180h90M78 148l64 64M142 148l-64 64" stroke-width="2"/></g>
+     <g class="wheel" id="w2"><circle cx="290" cy="180" r="45"/><path d="M290 135v90M245 180h90M258 148l64 64M322 148l-64 64" stroke-width="2"/></g>
+     <path d="M110 180L190 185L160 112M110 180L163 120L268 120L190 185M268 112L290 180M268 112l12-10" stroke="var(--hot)"/>
+     <path d="M148 108h26" stroke-width="7"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+     <path d="M160 102L190 145L180 185" stroke="#334" stroke-width="13"/>
+     <path d="M160 102L207 135L196 190" stroke="#223" stroke-width="13"/>
+     <path id="torso" stroke="#3d8fa6" stroke-width="24"/>
+     <path id="arm" stroke="#3d8fa6" stroke-width="11"/>
+    </g>
+    <circle id="head" r="15" fill="#e9b88f"/>
+    <circle id="helmet" r="16" fill="#2e3d4a" />
+   </svg>
+   <div class="row" role="group" aria-label="Ajoasento"><button id="up" class="on">Pystyasento</button><button id="down">Kumara asento</button></div>
+   <div class="row" style="flex-wrap:nowrap"><label for="spd" style="font-weight:800">Nopeus</label><input id="spd" type="range" min="0" max="40" value="15"><span class="kmh"><span id="spdV">15</span> km/h</span></div>
+   <p style="font-weight:800;margin-bottom:4px">Ilmanvastus: <span id="mTxt"></span></p>
+   <div class="meter"><div id="mFill"></div></div>
+   <p class="small">Mittari näyttää ilmanvastuksen suuruuden tyynellä säällä. Huomaa: kun nopeus kaksinkertaistuu, ilmanvastus kasvaa paljon enemmän kuin kaksinkertaiseksi.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+#drop{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;background:var(--card);border-radius:16px}
+</style>
+<section class="band">
+ <div class="in grid2">
+  <div>
+   <h2>Paperikoe: kumpi putoaa hitaammin?</h2>
+   <p>Ota kaksi samanlaista paperia. Rypistä toinen palloksi ja pidä toinen suorana. Paperit painavat yhtä paljon, mutta niiden <b>muoto</b> on erilainen.</p>
+   <p>Suora paperi on leveä, joten siihen törmää paljon ilmaa. Sen ilmanvastus on suuri, ja se leijailee hitaasti. Samasta syystä <b>laskuvarjo</b> on iso: suuri ilmanvastus hidastaa putoamista, ja hyppääjä laskeutuu turvallisesti.</p>
+   <div class="row"><button class="go" id="dropBtn">Pudota paperit</button></div>
+   <p id="dropMsg" aria-live="polite" style="font-weight:800;min-height:2em"></p>
+  </div>
+  <svg id="drop" viewBox="0 0 300 340" aria-label="Paperien pudotus">
+   <text x="80" y="22" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">suora paperi</text>
+   <text x="220" y="22" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">paperipallo</text>
+   <rect x="0" y="320" width="300" height="20" fill="#8bb174"/>
+   <rect id="sheet" x="-40" y="-3" width="80" height="6" rx="2" fill="#fff" stroke="#556" stroke-width="2"/>
+   <g id="ball"><circle r="13" fill="#fff" stroke="#556" stroke-width="2"/><path d="M-8-4l6 3 5-6M-6 6l5-3 7 4" stroke="#889" stroke-width="1.5" fill="none"/></g>
+  </svg>
+ </div>
+</section>
+
+<style>
+.water{background:var(--iceP)}
+.lane{position:relative;height:84px;border-radius:14px;margin:10px 0;overflow:hidden;border:2px solid var(--line)}
+.lane.land{background:var(--sandP)}.lane.wet{background:linear-gradient(to bottom,var(--card) 0 38%,#5fa8db 38% 100%)}
+.lane .lab{position:absolute;right:10px;top:6px;font-weight:800;font-size:14px}
+.runner{position:absolute;left:6px;bottom:4px;width:44px;height:72px}
+.runner .lg{transform-box:fill-box;transform-origin:top center;animation:leg .4s ease-in-out infinite alternate;animation-play-state:paused}
+.runner .lg2{animation-direction:alternate-reverse}
+.running .lg{animation-play-state:running}
+@keyframes leg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.wet .runner .lg{animation-duration:.8s}
+.wave{position:absolute;left:0;right:0;top:36%;height:6px;background:#9fd0f1;opacity:.8}
+</style>
+<section class="band water">
+ <div class="in">
+  <h2>Vedessä on veden vastusta</h2>
+  <p><b>Veden vastus</b> on vastustava voima, joka syntyy, kun kappale törmää nesteeseen. Veden vastus on <b>paljon suurempi</b> kuin ilmanvastus, koska vesi on paljon tiheämpää kuin ilma: samassa tilassa on paljon enemmän ainetta, johon liikkuva kappale törmää. Siksi vedessä juokseminen on raskaampaa ja hitaampaa kuin kuivalla maalla.</p>
+  <div class="box">
+   <div class="lane land"><span class="lab">Kuiva maa</span><svg class="runner" id="r1" viewBox="0 0 44 72"></svg></div>
+   <div class="lane wet"><div class="wave"></div><span class="lab">Vesi</span><svg class="runner" id="r2" viewBox="0 0 44 72"></svg></div>
+   <div class="row"><button class="go" id="raceBtn">Juoskaa!</button></div>
+   <p id="raceMsg" aria-live="polite" style="font-weight:800;min-height:2em"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.sc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.sc h3{font-size:19px;margin-bottom:6px}.sc .row{margin:6px 0 0}.sc button{font-size:15px;padding:6px 12px}
+.sc.right{border-color:var(--ok)}.sc.wrong{border-color:var(--hot)}
+.fb{font-size:15px;margin:8px 0 0}.fb b{color:inherit}
+#sortScore{font-weight:800;font-size:20px}
+</style>
+<section class="band">
+ <div class="in">
+  <h2>Vastustavia voimia voidaan lisätä tai vähentää</h2>
+  <p>Joskus vastustavia voimia halutaan <b>lisätä</b>. Talvikenkien pohjat kuvioidaan niin, että kengän ja maan välille syntyy paljon kitkaa. Siksi talvikengillä on turvallisempaa kävellä jäistä tietä kuin kesäkengillä.</p>
+  <p>Joskus niitä halutaan <b>vähentää</b>. Pulkkamäen pinta tasoitetaan mahdollisimman sileäksi, jolloin kitka pulkan ja mäen välillä pienenee ja pulkka liukuu kovaa.</p>
+  <h3>Peli: lisätäänkö vai vähennetäänkö?</h3>
+  <p>Päätä jokaisesta kortista, halutaanko vastustavaa voimaa lisätä vai vähentää.</p>
+  <p id="sortScore" aria-live="polite"></p>
+  <div class="sort" id="sort"></div>
+ </div>
+</section>
+
+<style>
+.remember{background:var(--sandP)}
+.remember ul{margin:0;padding-left:1.2em;font-weight:800;font-size:19px}.remember li{margin:6px 0}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:800;min-height:28px}
+details .ans{color:var(--ok);font-weight:700;margin-top:8px}
+.task{margin:14px 0 4px;font-weight:800}
+</style>
+<section class="band remember">
+ <div class="in grid2">
+  <div>
+   <h2>Muista</h2>
+   <ul>
+    <li>Vastustavat voimat hidastavat liikettä.</li>
+    <li>Kitka syntyy kappaleiden välisestä hankauksesta.</li>
+    <li>Ilmanvastuksen suuruus kasvaa, kun nopeus kasvaa.</li>
+    <li>Vastustavia voimia voidaan vähentää tai lisätä.</li>
+   </ul>
+   <div class="tip" style="background:var(--card)"><b>Alun kysymys:</b> Miksi kiekko liukuu pidempään jäällä?<details><summary>Näytä vastaus</summary><p class="ans">Jää on sileää, joten kitka kiekon ja jään välillä on pieni. Hiekka on epätasaista, joten kitka on suuri ja kiekko pysähtyy nopeasti.</p></details></div>
+  </div>
+  <div>
+   <h2>Kirjan tehtävät</h2>
+   <p class="small">Vastaa ensin itse, avaa sitten mallivastaus.</p>
+   <div id="tasks"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.quiz{background:var(--iceP)}
+#qText{font:800 22px "Baloo 2",sans-serif;margin:6px 0 12px}
+#qOpts{display:grid;gap:10px}#qOpts button{text-align:left;font-weight:700}
+#qOpts button.right{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+#qOpts button.wrong{background:var(--hot);border-color:var(--hot);color:var(--bg)}
+#qFb{min-height:2.5em;margin-top:12px}
+</style>
+<section class="band quiz">
+ <div class="in">
+  <h2>Harjoituskoe</h2>
+  <div class="box" id="quizBox">
+   <p class="small" id="qNum"></p>
+   <p id="qText"></p>
+   <div id="qOpts"></div>
+   <p id="qFb" aria-live="polite"></p>
+   <div class="row"><button class="go" id="qNext" hidden>Seuraava</button></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><p class="in small">Sivu perustuu ympäristötiedon oppikirjan kappaleeseen 15 (sivut 48–49). Kokeiden liikkeet on piirretty havainnollisiksi, eivät tarkoiksi mittauksiksi.</p></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* ---------- Kiekko ---------- */
+const S={ice:{mu:.05,col:'#cfe8f7',amp:1,name:'jäällä'},asph:{mu:.45,col:'#6b7078',amp:9,name:'asfaltilla'},sand:{mu:.9,col:'#e2c27d',amp:18,name:'hiekalla'},none:{mu:0,col:'#eaf0ff',amp:0,name:'ilman kitkaa'}};
+let surf='ice',anim=null;
+const puck=$('#puck'),top=$('#puckTop'),ground=$('#ground'),marks=$('#marks');
+function magDraw(){
+ const a=S[surf].amp;let d='M0 70 L0 40';let seed=7;
+ for(let x=0;x<=400;x+=10){seed=(seed*9301+49297)%233280;d+=` L${x} ${40-a*(seed/233280)}`}
+ d+=' L400 70 Z';$('#magPath').setAttribute('d',d);$('#magPath').setAttribute('fill',S[surf].col);
+}
+function place(x){puck.setAttribute('cx',x);top.setAttribute('x',x-26)}
+function setSurf(s){surf=s;ground.setAttribute('fill',S[s].col);ground.setAttribute('stroke-dasharray',s==='none'?'8 6':'');ground.setAttribute('stroke',s==='none'?'#88a':'none');
+ document.querySelectorAll('#surf button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));magDraw();place(40);cancelAnimationFrame(anim)}
+document.querySelectorAll('#surf button').forEach(b=>b.onclick=()=>setSurf(b.dataset.s));
+$('#hit').onclick=()=>{
+ cancelAnimationFrame(anim);const v0=640,a=S[surf].mu?320*S[surf].mu/.05:0;let t0=null;
+ $('#puckMsg').textContent='...';
+ const step=ts=>{if(!t0)t0=ts;let t=(ts-t0)/1000;
+  if(a&&t>=v0/a){const x=40+v0*v0/(2*a);place(x);
+   marks.insertAdjacentHTML('beforeend',`<rect x="${x-2}" y="84" width="4" height="40" fill="${surf==='ice'?'#1f6fb2':surf==='asph'?'#222':'#9a6b12'}"/>`);
+   $('#puckMsg').textContent=surf==='ice'?'Jäällä kiekko liukui pitkälle! Sileällä pinnalla kitka on pieni.':`Kiekko pysähtyi ${S[surf].name} lähes heti. Epätasaisella pinnalla kitka on suuri.`;return}
+  const x=40+v0*t-.5*a*t*t;place(x);
+  if(!a&&x>840){$('#puckMsg').textContent='Ilman kitkaa (ja muita vastustavia voimia) kiekko jatkaisi tasaista vauhtia loputtomasti! Oikeasti näin ei käy, koska vastustavia voimia on aina.';place(40);return}
+  anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+$('#clr').onclick=()=>{marks.innerHTML='';place(40)};
+magDraw();
+
+/* ---------- Sanakortit ---------- */
+const W=[['vastustavat voimat','Voimat, jotka hidastavat kappaleen liikettä.'],['kitka','Vastustava voima, joka syntyy kappaleiden välisestä hankauksesta.'],['ilmanvastus','Vastustava voima, joka syntyy, kun kappale törmää ilman kaasuihin.'],['veden vastus','Vastustava voima, joka syntyy, kun kappale törmää nesteeseen.']];
+$('#words').innerHTML=W.map(w=>`<button class="wc" aria-expanded="false"><span class="t">${w[0]}</span><span class="h">Napauta</span><span class="d">${w[1]}</span></button>`).join('');
+document.querySelectorAll('.wc').forEach(c=>c.onclick=()=>{c.classList.toggle('open');c.setAttribute('aria-expanded',c.classList.contains('open'))});
+
+/* ---------- Kädet ---------- */
+let heat=0,lastX=null,off=0;const hT=$('#handT');
+function showHeat(){$('#heat').style.height=Math.max(5,heat)+'%';
+ $('#heatTxt').textContent=heat<20?'Kädet ovat viileät.':heat<55?'Kädet lämpenevät! Kitka muuttaa liikettä lämmöksi.':'Kuumaa! Mitä enemmän ja nopeammin hankaat, sitä enemmän lämpöä syntyy.'}
+const rub=$('#rub');
+rub.addEventListener('pointerdown',e=>{lastX=e.clientX;rub.setPointerCapture(e.pointerId)});
+rub.addEventListener('pointermove',e=>{if(lastX===null)return;const dx=e.clientX-lastX;lastX=e.clientX;off=Math.max(-60,Math.min(60,off+dx));hT.style.transform=`translateX(${off}px)`;heat=Math.min(100,heat+Math.abs(dx)*.06);showHeat()});
+['pointerup','pointercancel'].forEach(ev=>rub.addEventListener(ev,()=>lastX=null));
+$('#rubBtn').onclick=()=>{off=off>0?-40:40;hT.style.transform=`translateX(${off}px)`;heat=Math.min(100,heat+7);showHeat()};
+setInterval(()=>{if(heat>0){heat=Math.max(0,heat-1.2);showHeat()}},120);
+
+/* ---------- Pyöräilijä ---------- */
+let crouch=false;
+$('#wind').innerHTML=[0,1,2].map(k=>[ [20,10],[90,50],[40,90],[130,130],[10,170],[100,-10] ].map(([x,y])=>`<line x1="${x+k*200}" y1="${y}" x2="${x+k*200+50}" y2="${y}"/>`).join('')).join('');
+function bike(){
+ const v=+$('#spd').value;$('#spdV').textContent=v;
+ const P=crouch?{s:[248,66],h:[270,50],e:[262,88]}:{s:[170,30],h:[176,6],e:[222,70]};
+ $('#torso').setAttribute('d',`M160 102L${P.s[0]} ${P.s[1]}`);
+ $('#arm').setAttribute('d',`M${P.s[0]} ${P.s[1]}L${P.e[0]} ${P.e[1]}L278 102`);
+ $('#head').setAttribute('cx',P.h[0]);$('#head').setAttribute('cy',P.h[1]);
+ $('#helmet').setAttribute('cx',P.h[0]-2);$('#helmet').setAttribute('cy',P.h[1]-7);$('#helmet').setAttribute('r',crouch?13:14);
+ const k=crouch?.65:1,f=k*v*v/1600*100;$('#mFill').style.width=f+'%';
+ $('#mTxt').textContent=v===0?'ei ilmanvastusta (pyörä seisoo)':f<15?'pieni':f<45?'keskisuuri':f<75?'suuri':'tosi suuri';
+ const w=$('#wind');w.style.display=v?'':'none';w.style.animationDuration=(30/Math.max(v,1))+'s';
+ ['#w1','#w2'].forEach(id=>{const e=$(id);e.style.animationPlayState=v?'running':'paused';e.style.animationDuration=(12/Math.max(v,1))+'s'});
+ $('#up').classList.toggle('on',!crouch);$('#down').classList.toggle('on',crouch);
+}
+$('#spd').oninput=bike;$('#up').onclick=()=>{crouch=false;bike()};$('#down').onclick=()=>{crouch=true;bike()};bike();
+
+/* ---------- Paperikoe ---------- */
+let dAnim=null;const sh=$('#sheet'),bl=$('#ball');
+function dropPos(ys,yb,t){sh.setAttribute('transform',`translate(${80+22*Math.sin(t*4)} ${ys}) rotate(${14*Math.sin(t*4+1)})`);bl.setAttribute('transform',`translate(220 ${yb})`)}
+dropPos(45,45,0);
+$('#dropBtn').onclick=()=>{
+ cancelAnimationFrame(dAnim);let ys=45,yb=45,vs=0,vb=0,t=0,last=null,ballDone=false;$('#dropMsg').textContent='';
+ const g=900,end=310;
+ const step=ts=>{const dt=last?Math.min(.03,(ts-last)/1000):0;last=ts;t+=dt;
+  if(yb<end){vb+=(g-.0008*vb*vb)*dt;yb=Math.min(end,yb+vb*dt)}else if(!ballDone){ballDone=true;$('#dropMsg').textContent='Paperipallo osui maahan ensin!'}
+  if(ys<end){vs+=(g-.06*vs*vs)*dt;ys=Math.min(end,ys+vs*dt)}
+  dropPos(ys,yb,ys<end?t:0);
+  if(ys<end)dAnim=requestAnimationFrame(step);else $('#dropMsg').textContent='Pallo putosi nopeasti. Suora paperi leijaili hitaasti, koska sen ilmanvastus on suurempi.'};
+ dAnim=requestAnimationFrame(step)};
+
+/* ---------- Juoksukisa ---------- */
+const runSvg='<circle cx="22" cy="9" r="7" fill="#e9b88f"/><path d="M22 16v24M22 22l-11 9M22 22l11 7" stroke="#d9452b" stroke-width="5" stroke-linecap="round"/><path class="lg" d="M22 40l0 28" stroke="#223" stroke-width="5" stroke-linecap="round"/><path class="lg lg2" d="M22 40l0 28" stroke="#334" stroke-width="5" stroke-linecap="round"/>';
+$('#r1').innerHTML=runSvg;$('#r2').innerHTML=runSvg;
+$('#raceBtn').onclick=()=>{
+ const rs=[$('#r1'),$('#r2')];$('#raceMsg').textContent='';
+ rs.forEach(r=>{r.style.transition='none';r.style.transform='translateX(0)'});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  rs.forEach((r,i)=>{const d=r.parentElement.clientWidth-60;r.classList.add('running');r.style.transition=`transform ${i?5:2}s linear`;r.style.transform=`translateX(${d}px)`;
+   setTimeout(()=>{r.classList.remove('running');if(i)$('#raceMsg').textContent='Kuivalla maalla juoksija pääsi perille paljon nopeammin. Vedessä veden vastus hidastaa liikettä.'},(i?5:2)*1000)})}))};
+
+/* ---------- Lajittelupeli ---------- */
+const C=[
+ ['Talvikenkien kuvioitu pohja','+','Kuviot lisäävät kitkaa kengän ja jäisen maan välillä, joten ei liukastu.'],
+ ['Pulkkamäen pinnan tasoittaminen','-','Sileällä mäellä kitka on pieni, joten pulkka liukuu kovaa.'],
+ ['Laskuvarjo','+','Iso varjo lisää ilmanvastusta, joten putoaminen hidastuu ja laskeutuminen on turvallinen.'],
+ ['Hiekan levittäminen jäiselle tielle','+','Hiekka tekee pinnasta epätasaisen, joten kitka kasvaa.'],
+ ['Pyöräilijä ajaa kumarassa','-','Kumara asento pienentää ilmanvastusta, joten pyöräily on kevyempää.'],
+ ['Polkupyörän jarrut','+','Jarrut hankaavat ja kitka hidastaa pyörää. Jarruttaessa kitkaa halutaan lisää.'],
+ ['Kilpauimarin sileä uimalakki','-','Sileä lakki vähentää veden vastusta, joten uimari liikkuu nopeammin.'],
+ ['Pitäväpohjaiset sisäpelikengät liikuntasalissa','+','Pohja pitää lattiasta, joten pelatessa ei liukastu ja kaadu.']];
+let ans={};
+function sortRender(){
+ $('#sort').innerHTML=C.map((c,i)=>{const a=ans[i];const st=a===undefined?'':a===c[1]?'right':'wrong';
+  return `<div class="sc ${st}"><h3>${c[0]}</h3>${a===undefined?`<div class="row"><button data-i="${i}" data-a="+">Lisätään</button><button data-i="${i}" data-a="-">Vähennetään</button></div>`:`<p class="fb"><b>${st==='right'?'Oikein!':'Ei aivan.'}</b> Vastustavaa voimaa ${c[1]==='+'?'lisätään':'vähennetään'}. ${c[2]}</p>`}</div>`}).join('');
+ const n=Object.keys(ans).length,ok=C.filter((c,i)=>ans[i]===c[1]).length;
+ $('#sortScore').innerHTML=n===C.length?`Valmis! Oikein ${ok}/${C.length}. <button id="sortAgain">Pelaa uudelleen</button>`:`Oikein ${ok} / vastattu ${n} / yhteensä ${C.length}`;
+ document.querySelectorAll('#sort button').forEach(b=>b.onclick=()=>{ans[b.dataset.i]=b.dataset.a;sortRender()});
+ const ag=$('#sortAgain');if(ag)ag.onclick=()=>{ans={};sortRender()};
+}
+sortRender();
+
+/* ---------- Kirjan tehtävät ---------- */
+const T=[
+ ['1. Mitä tarkoittavat vastustavat voimat?','Voimia, jotka hidastavat kappaleen liikettä. Niitä ovat esimerkiksi kitka, ilmanvastus ja veden vastus.'],
+ ['2a. Mikä vaikuttaa kitkan suuruuteen?','Pinnan tasaisuus: epätasaisella pinnalla kitka on suurempi kuin sileällä pinnalla.'],
+ ['2b. Mikä vaikuttaa ilmanvastuksen suuruuteen?','Esimerkiksi nopeus: mitä nopeammin liikkuu, sitä suurempi ilmanvastus on. Myös asento vaikuttaa (pyöräilijän ajoasento).'],
+ ['2c. Miten vastustavia voimia voidaan vähentää pulkkamäessä?','Mäen pinta tasoitetaan mahdollisimman sileäksi. Silloin kitka pulkan ja mäen välillä pienenee.'],
+ ['3a. Miten vastustavien voimien lisääminen parantaa turvallisuutta liikuntasalissa?','Esimerkiksi sisäpelikenkien pohja pitää hyvin lattiasta. Kitka estää liukastumasta ja kaatumasta.'],
+ ['3b. … kun hypätään laskuvarjolla?','Laskuvarjo on iso, joten sen ilmanvastus on suuri. Ilmanvastus hidastaa putoamista, joten hyppääjä laskeutuu maahan turvallisesti.'],
+ ['4. Millainen ajoasento pienentää pyöräilijän ilmanvastusta?','Kumara asento, jossa ylävartalo on lähellä ohjaustankoa (kuten kirjan kuvan oikeanpuoleisella pyöräilijällä). Silloin ilma osuu pienempään alaan.'],
+ ['5. Suunnittele A4-paperista kappale, joka putoaa mahdollisimman hitaasti.','Paperista kannattaa tehdä leveä, jotta ilmanvastus on suuri: esimerkiksi suora arkki tai pieni paperinen laskuvarjo. Rypistetty pallo putoaa nopeimmin, koska sen ilmanvastus on pieni.']];
+$('#tasks').innerHTML=T.map(t=>`<details><summary>${t[0]}</summary><p class="ans">${t[1]}</p></details>`).join('');
+
+/* ---------- Harjoituskoe ---------- */
+const Q=[
+ ['Mitä vastustavat voimat tekevät liikkeelle?',['Hidastavat sitä','Nopeuttavat sitä','Eivät vaikuta siihen'],0,'Vastustavat voimat hidastavat liikettä ja lopulta pysäyttävät sen.'],
+ ['Millä pinnalla jääkiekko liukuu pisimmälle?',['Hiekalla','Asfaltilla','Sileällä jäällä'],2,'Sileällä pinnalla kitka on pieni.'],
+ ['Mistä kitka syntyy?',['Kappaleiden välisestä hankauksesta','Ilman kaasuista','Vedestä'],0,'Kitka syntyy, kun kappaleet hankaavat toisiaan.'],
+ ['Miksi kädet lämpenevät, kun niitä hankaa?',['Koska veri lämpenee tuulessa','Koska kitka muuttaa osan liikkeen energiasta lämmöksi','Koska ilmanvastus kasvaa'],1,'Kitka muuttaa osan liikkeen energiasta lämmöksi.'],
+ ['Milloin pyöräilijän ilmanvastus on suurin?',['Kun hän ajaa hitaasti','Kun pyörä seisoo','Kun hän ajaa kovaa'],2,'Ilmanvastus kasvaa, kun nopeus kasvaa.'],
+ ['Millainen ajoasento pienentää ilmanvastusta?',['Kumara asento','Suora pystyasento','Kädet levällään'],0,'Kumarassa asennossa ilma osuu pienempään alaan.'],
+ ['Kumpi on suurempi: ilmanvastus vai veden vastus?',['Ilmanvastus','Veden vastus','Ne ovat yhtä suuria'],1,'Veden vastus on suurempi, siksi vedessä juokseminen on raskasta.'],
+ ['Miksi talvikenkien pohjissa on kuviot?',['Jotta kitka olisi pieni','Jotta kitka olisi suuri','Jotta kengät olisivat kevyet'],1,'Kuviot lisäävät kitkaa, joten jäisellä tiellä ei liukastu niin helposti.'],
+ ['Mitä pyörälle tapahtuisi, jos vastustavia voimia ei olisi?',['Se pysähtyisi heti','Se jatkaisi tasaista vauhtia loputtomasti','Se kiihtyisi koko ajan'],1,'Ilman vastustavia voimia liike jatkuisi samaa vauhtia loputtomasti.'],
+ ['Sama paperi pudotetaan suorana ja palloksi rypistettynä. Kumpi putoaa hitaammin?',['Suora paperi','Paperipallo','Ne putoavat yhtä nopeasti'],0,'Suoran paperin ilmanvastus on suurempi, joten se putoaa hitaammin.']];
+let qi=0,score=0;
+function qShow(){
+ if(qi>=Q.length){$('#qNum').textContent='';$('#qText').textContent=`Valmis! Sait ${score}/${Q.length} oikein.`;
+  $('#qOpts').innerHTML='';$('#qFb').textContent=score===Q.length?'Täydet pisteet, hienoa!':score>=7?'Hyvä! Kertaa vielä kysymykset, jotka menivät väärin.':'Lue kappale vielä kerran ja kokeile uudelleen.';
+  const n=$('#qNext');n.hidden=false;n.textContent='Aloita alusta';return}
+ const q=Q[qi];$('#qNum').textContent=`Kysymys ${qi+1} / ${Q.length}`;$('#qText').textContent=q[0];$('#qFb').textContent='';$('#qNext').hidden=true;
+ $('#qOpts').innerHTML=q[1].map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');
+ document.querySelectorAll('#qOpts button').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i,ok=i===q[2];if(ok)score++;
+  document.querySelectorAll('#qOpts button').forEach(x=>{x.disabled=true;if(+x.dataset.i===q[2])x.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  $('#qFb').textContent=(ok?'Oikein! ':'Ei aivan. ')+q[3];const n=$('#qNext');n.hidden=false;n.textContent=qi===Q.length-1?'Katso tulos':'Seuraava';n.focus()})}
+$('#qNext').onclick=()=>{if(qi>=Q.length){qi=0;score=0}else qi++;qShow()};
+qShow();
+}
+</script>
+</body>
+</html>
