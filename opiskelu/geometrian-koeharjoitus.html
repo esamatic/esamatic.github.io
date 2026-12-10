@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometrian koeharjoitus</title>
+<meta name="claude:search" content="Harjoitussivu 4. luokan geometrian kokeeseen. Oppilas ratkaisee vaihtelevia tehtäviä tasokuvioista, ympyrästä, kappaleista ja niiden verkoista, symmetriasta, koordinaatistosta sekä pinta-alasta ja piiristä. Oikeasta vastauksesta tulee konfetti-, tähti- tai ilmapalloefekti, väärästä selitys. Näyttää ruutuvihon sivulta, jolle opettaja lyö leiman.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kannustava ja selkeä, kuin hyvä opettaja vierellä
+   IDEA: ruutuvihon sivu, jolle tehtävä on piirretty ja johon opettaja lyö leiman
+   PICTURE: iso tehtäväsivu kuvioineen, kuva vasemmalla ja vastaukset oikealla
+   COLOUR and TYPE: ruutupaperin valkoinen, kuulakärkikynän sininen, marginaalin punainen, korostuskynän keltainen; Fredoka + Nunito
+   LAYOUT: pieni otsikko, aiheet, heti alla tehtäväsivu; puhelimessa kaikki allekkain */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fb,#0f1a2c);--grid:light-dark(#dfe8f5,#1a2a44);--page:light-dark(#fff,#152440);--ink:light-dark(#18243a,#e8eef9);--mute:light-dark(#56637b,#a9b6cc);--blue:light-dark(#1f56c4,#8db3ff);--red:light-dark(#d93a40,#ff8a8d);--hi:light-dark(#ffe14d,#e8c53a);--ok:light-dark(#178a4c,#5bd893);--okbg:light-dark(#e2f6e9,#143a28);--nobg:light-dark(#fdeced,#3d1c22);--fill:light-dark(#cfe0ff,#2b4d86);--fill2:light-dark(#9fbff8,#3e6bb4);--fill3:light-dark(#e8f0ff,#203c69);--sun:light-dark(#ffd95e,#c9a227);--line:light-dark(#c9d6ea,#2e4469)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,.q,.stamp,.big{font-family:Fredoka,Nunito,sans-serif;font-weight:600}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding:clamp(16px,3vw,36px) max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding-bottom:0}.hd{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;color:var(--blue);text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--mute);font-size:15px}
+.stats{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.st{background:var(--page);border:2px solid var(--line);border-radius:12px;padding:4px 12px;display:flex;gap:6px;align-items:baseline}
+.st b{font:600 22px Fredoka,sans-serif;color:var(--blue)}.st span{font-size:14px;color:var(--mute)}
+.ghost{background:none;border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px;cursor:pointer;font-size:14px}
+.topics{max-width:1100px;margin:16px auto 0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border:2px solid var(--line);background:var(--page);border-radius:22px;padding:6px 14px;cursor:pointer;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.chip small{font-weight:700;color:var(--mute);font-size:13px}
+.chip:hover{border-color:var(--blue)}.chip.on{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1a2c)}.chip.on small{color:inherit;opacity:.8}
+@media(max-width:600px){.topics{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.chip{flex:none;scroll-snap-align:start}}
+</style>
+<header class="band top">
+  <div class="hd">
+    <div><h1>Geometrian koeharjoitus</h1><p class="sub">4. luokka · Valitse aihe tai harjoittele kaikkea sekaisin. Kierroksella on 10 tehtävää.</p></div>
+    <div class="stats"><div class="st"><b id="sStars">0</b><span>tähteä</span></div><div class="st"><b id="sStreak">0</b><span>oikein putkeen</span></div><button class="ghost" id="snd" aria-pressed="true">Ääni päällä</button></div>
+  </div>
+  <nav class="topics" id="topics" aria-label="Aiheet"></nav>
+</header>
+<style>
+.page{max-width:1100px;margin:0 auto;background:var(--page) linear-gradient(90deg,transparent 42px,var(--red) 42px,var(--red) 44px,transparent 44px);border-radius:18px;box-shadow:0 2px 0 var(--line),0 20px 40px -26px #1f56c488;padding:20px 24px 26px 64px;min-height:420px}
+@media(max-width:600px){.page{padding:14px 14px 20px 30px;background-image:linear-gradient(90deg,transparent 15px,var(--red) 15px,var(--red) 17px,transparent 17px)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.dots{display:flex;gap:7px;flex-wrap:wrap}.dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--line);transition:transform .2s}
+.dots i.ok{background:var(--ok);border-color:var(--ok)}.dots i.no{background:var(--red);border-color:var(--red)}.dots i.now{border-color:var(--blue);transform:scale(1.3)}
+.tag{background:var(--hi);color:#1b1b1b;padding:2px 10px;border-radius:6px;font-weight:800;font-size:14px}
+.q{font-size:clamp(21px,2.6vw,27px);font-weight:500;line-height:1.25;margin:14px 0 14px;text-wrap:balance}
+.claim{display:block;margin-top:10px;font-family:Nunito,sans-serif;font-weight:800;font-size:.95em;background:linear-gradient(transparent 55%,var(--hi) 55%);width:fit-content;color:var(--ink)}
+.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}.work.nofig{grid-template-columns:minmax(0,1fr)}.work.nofig .fig{display:none}
+@media(max-width:820px){.work{grid-template-columns:minmax(0,1fr)}}
+.fig svg{width:100%;height:auto;max-height:360px;display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:56px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--page);cursor:pointer;font-weight:700;font-size:18px;text-align:center;transition:transform .12s,border-color .12s}
+.opt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px)}.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--red);background:var(--nobg)}
+.opt svg{width:100%;height:auto;max-height:120px;display:block}.opt .lt{font:600 44px/1 Fredoka,sans-serif}
+.numrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:22px;font-weight:800}
+.numrow input{width:110px;min-height:52px;font-size:22px;font-weight:800;text-align:center;border:2px solid var(--line);border-radius:12px;background:var(--page)}
+.numrow input:focus{border-color:var(--blue);outline:none}.numrow label{display:flex;gap:6px;align-items:center}.numrow .xy{width:76px}
+.go,.next{min-height:52px;border:0;border-radius:12px;padding:0 22px;font-weight:800;font-size:18px;cursor:pointer;background:var(--blue);color:light-dark(#fff,#0f1a2c)}
+.go:disabled{opacity:.4;cursor:default}.next{margin-top:14px;background:var(--ink);color:var(--page)}
+.hint{color:var(--mute);margin:0 0 12px}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:16px}.good{display:flex;align-items:center;gap:16px}
+.stamp{flex:none;width:104px;height:104px;border-radius:50%;border:5px double var(--ok);color:var(--ok);display:grid;place-items:center;transform:rotate(-12deg);font-size:19px;text-align:center;line-height:1.05;padding:8px;animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:scale(2.4) rotate(-40deg);opacity:0}}
+.good p{margin:0;font-weight:700}
+.bad{background:var(--nobg);border-left:5px solid var(--red);border-radius:10px;padding:12px 16px}.bad p{margin:0 0 8px}.bad p:last-child{margin:0}.bad .h{font-weight:800}
+.sum{text-align:center;padding:10px 0}.big{font-size:clamp(56px,9vw,88px);line-height:1;color:var(--blue);margin:8px 0}
+.sum ul{list-style:none;padding:0;margin:18px auto;max-width:520px;text-align:left}.sum li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.sum .ghost{font-weight:800}
+.fs .sh,.fs .f1{fill:var(--fill);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fs .f2{fill:var(--fill3);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fs .f3{fill:var(--fill2);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.fs .ln{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round}.fs .hid{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 5;fill:none;opacity:.7}
+.fs .rd{stroke:var(--red);stroke-width:5;stroke-linecap:round;fill:none}.fs .gk{stroke:var(--ok);stroke-width:5;stroke-linecap:round;fill:none}
+.fs .ax{stroke:var(--red);stroke-width:3;stroke-dasharray:10 7;fill:none}.fs .ra{fill:none;stroke:var(--red);stroke-width:2.5}
+.fs .rdf{fill:var(--red)}.fs .okf{fill:var(--ok)}.fs .dot{fill:var(--ink)}.fs .shine{fill:#fff;opacity:.5}
+.fs .gr{stroke:var(--line);stroke-width:1}.fs .grb{stroke:var(--ink);stroke-width:2}.fs .route{stroke:var(--blue);stroke-width:3;stroke-dasharray:6 5;fill:none}
+.fs .lb{fill:var(--ink);font:800 16px Nunito,sans-serif;text-anchor:middle;dominant-baseline:central}.fs .sm{font-size:12px;font-weight:700;fill:var(--mute)}.fs .lr{fill:var(--red)}.fs .lg{fill:var(--ok)}.fs .st{text-anchor:start}
+.fs .cell{fill:var(--sun);stroke:var(--ink);stroke-width:1.5}.fs .gc{fill:none;stroke:var(--line);stroke-width:1}
+.fs .pc{fill:var(--page);stroke:var(--line);stroke-width:1;cursor:pointer}.fs .pc:hover{fill:var(--fill3)}.fs .pc.on{fill:var(--blue);stroke:var(--ink)}
+.fs .miss{fill:var(--okbg);stroke:var(--ok);stroke-width:3}.fs .ext{fill:var(--nobg);stroke:var(--red);stroke-width:1.5}
+.fs .hit{fill:transparent;cursor:pointer}.fs .hit:hover{fill:var(--hi);opacity:.7}
+.fs .big2{font:600 76px Fredoka,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.foot{max-width:1100px;margin:0 auto;color:var(--mute);font-size:14px;padding-top:0}
+</style>
+<main class="band"><section class="page" id="card" aria-live="polite"></section></main>
+<p class="band foot">Vinkki: numerovastauksen voi tarkistaa myös Enter-näppäimellä. Tähdet ja aiheiden tulokset säilyvät tässä selaimessa.</p>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const f1=n=>+(+n).toFixed(1);
+const S=(w,h,s)=>`<svg class="fs" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+const P=(p,c='sh')=>`<polygon class="${c}" points="${p.map(q=>f1(q[0])+','+f1(q[1])).join(' ')}"/>`;
+const L=(a,b,c='ln')=>`<line class="${c}" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/>`;
+const T=(x,y,t,c='lb')=>`<text class="${c}" x="${f1(x)}" y="${f1(y)}">${t}</text>`;
+const Ci=(x,y,r,c='sh')=>`<circle class="${c}" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"/>`;
+const Rc=(x,y,w,h,c='f1')=>`<rect class="${c}" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}"/>`;
+const G=(x,y,s,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
+const reg=(n,cx,cy,r,rot=-Math.PI/2)=>[...Array(n)].map((_,i)=>[cx+r*Math.cos(rot+2*Math.PI*i/n),cy+r*Math.sin(rot+2*Math.PI*i/n)]);
+const cen=p=>[p.reduce((s,q)=>s+q[0],0)/p.length,p.reduce((s,q)=>s+q[1],0)/p.length];
+const nv=(a,p)=>{const dx=a[0]-p[0],dy=a[1]-p[1],l=Math.hypot(dx,dy);return[dx/l,dy/l]};
+const numV=p=>{const c=cen(p);return P(p)+p.map((q,i)=>{const d=nv(q,c);return Ci(q[0],q[1],5,'rdf')+T(q[0]+d[0]*17,q[1]+d[1]*17,i+1,'lb lr')}).join('')};
+const rights=p=>p.map((q,i)=>{const u=nv(p[(i+p.length-1)%p.length],q),v=nv(p[(i+1)%p.length],q);return Math.abs(u[0]*v[0]+u[1]*v[1])<.03?i:-1}).filter(i=>i>=0);
+const raMark=(p,i,s=15)=>{const q=p[i],u=nv(p[(i+p.length-1)%p.length],q),v=nv(p[(i+1)%p.length],q);return `<polyline class="ra" points="${f1(q[0]+u[0]*s)},${f1(q[1]+u[1]*s)} ${f1(q[0]+u[0]*s+v[0]*s)},${f1(q[1]+u[1]*s+v[1]*s)} ${f1(q[0]+v[0]*s)},${f1(q[1]+v[1]*s)}"/>`};
+const MC=(q,fig,ok,wr,why,o={})=>({t:'mc',q,fig,opts:o.keep?[ok,...wr].map(h=>({h,ok:h===ok})):shuf([{h:ok,ok:1},...wr.map(h=>({h}))]),ans:ok,why,...o});
+const NUM=(q,fig,ans,unit,why,o={})=>({t:'num',q,fig,ans,unit,why,...o});
+const TF=([s,v,why])=>MC(`Onko väite totta?<span class="claim">${s}</span>`,'',v?'Tosi':'Epätosi',[v?'Epätosi':'Tosi'],why,{keep:0});
+const rot=a=>shuf(a);
+
+/* ---------- Tasokuviot ---------- */
+const SHP={kolmio:[[[40,170],[260,170],[130,35]],[[60,170],[60,40],[250,170]],[[30,160],[270,172],[200,50]]],
+nelikulmio:[[[40,165],[250,175],[230,50],[90,40]],[[60,170],[270,150],[180,40],[30,60]]],
+suorakulmio:[[[40,55],[260,55],[260,155],[40,155]],[[95,22],[205,22],[205,182],[95,182]]],
+neliö:[[[85,30],[225,30],[225,170],[85,170]],[[150,18],[232,100],[150,182],[68,100]]],
+viisikulmio:[reg(5,150,108,88),[[80,180],[220,180],[220,95],[150,45],[80,95]]],
+kuusikulmio:[reg(6,150,100,85,0),[[60,30],[130,30],[130,120],[240,120],[240,180],[60,180]]]};
+const NM=Object.keys(SHP),NUMW=['','','','kolme','neljä','viisi','kuusi'];
+function gName(){const k=pick(NM),p=pick(SHP[k]),n=p.length;const ex=k==='neliö'?['nelikulmio','suorakulmio']:k==='suorakulmio'?['nelikulmio']:[];
+ const wr=shuf(NM.filter(x=>x!==k&&!ex.includes(x))).slice(0,3);
+ const why={neliö:'Kaikki neljä sivua ovat yhtä pitkiä ja kaikki kulmat ovat suoria, joten kuvio on neliö – vaikka se olisi kallellaan. (Neliö on samalla myös suorakulmio ja nelikulmio.)',
+ suorakulmio:'Kuviossa on neljä sivua ja kaikki kulmat ovat suoria, joten se on suorakulmio. Neliö se ei ole, koska sivut eivät ole kaikki yhtä pitkiä.',
+ nelikulmio:'Kuviossa on neljä sivua, mutta kulmat eivät ole suoria. Siksi se on nelikulmio, ei suorakulmio eikä neliö.'}[k]||`Laske sivut yksi kerrallaan: niitä on ${NUMW[n]}. Kuviossa on ${n} sivua ja ${n} kärkeä, joten se on ${k}.`;
+ return MC('Mikä tasokuvio on kyseessä?',S(300,200,P(p)),k,wr,why,{fig2:()=>S(300,200,numV(p))})}
+function gCount(){const k=pick(NM),p=pick(SHP[k]),n=p.length,w=pick(['kärkeä','sivua']);
+ return NUM(`Montako ${w} kuviossa on?`,S(300,200,P(p)),n,'',`Kuviossa on ${n} ${w}. Kärjet on numeroitu kuvaan. Monikulmiossa on aina yhtä monta sivua kuin kärkeä.`,{fig2:()=>S(300,200,numV(p))})}
+const RSH=[[[50,50],[250,50],[250,160],[50,160]],[[60,170],[60,40],[240,170]],[[50,40],[170,40],[250,170],[50,170]],[[40,170],[260,160],[110,40]],[[40,165],[250,175],[230,50],[90,40]],[[80,180],[220,180],[220,95],[150,45],[80,95]]];
+function gRight(){const p=pick(RSH),r=rights(p),n=r.length;
+ return NUM('Montako suoraa kulmaa kuviossa on?',S(300,200,P(p)),n,'',n?`Kuviossa on ${n} suora${n>1?'a':''} kulma${n>1?'a':''}. Ne on merkitty kuvaan pienellä neliöllä. Suoran kulman voi tarkistaa esimerkiksi kirjan kulmalla tai geokolmiolla.`:'Kuviossa ei ole yhtään suoraa kulmaa. Suora kulma on samanlainen kuin kirjan tai ruutuvihon ruudun nurkka.',{fig2:()=>S(300,200,P(p)+r.map(i=>raMark(p,i)).join(''))})}
+function gNotPoly(){const np=pick([[Ci(60,50,38),'Ympyrän reuna on kaareva.'],[`<path class="sh" d="M18 70 A42 42 0 0 1 102 70 Z"/>`,'Puoliympyrässä on kaareva reuna.'],[`<polyline class="ln" points="20,80 45,20 70,75 100,25"/>`,'Kuvio ei ole suljettu: viiva ei palaa alkupisteeseen.']]);
+ const ps=shuf([P([[20,85],[100,85],[60,15]]),P([[25,20],[95,20],[95,90],[25,90]]),P(reg(6,60,52,42,0)),P(reg(5,60,55,44)),P([[15,80],[105,80],[85,25],[35,25]])]).slice(0,3);
+ const sv=x=>S(120,100,x);return MC('Mikä kuvioista EI ole monikulmio?','',sv(np[0]),ps.map(sv),`Monikulmio on suljettu kuvio, jonka kaikki reunat ovat suoria janoja. ${np[1]} Siksi se ei ole monikulmio.`,{svgo:1,ans:'vihreällä merkitty kuvio'})}
+const TF1=[['Jokainen neliö on myös suorakulmio.',1,'Neliössä on neljä suoraa kulmaa, joten se on suorakulmio. Sen sivut ovat lisäksi kaikki yhtä pitkiä.'],
+['Jokainen suorakulmio on neliö.',0,'Suorakulmion sivut voivat olla eripituisia. Vain jos kaikki neljä sivua ovat yhtä pitkiä, suorakulmio on neliö.'],
+['Kolmiossa on kolme sivua ja kolme kärkeä.',1,'Kolmion nimi tulee kolmesta kulmasta: siinä on kolme sivua, kolme kärkeä ja kolme kulmaa.'],
+['Ympyrä on monikulmio.',0,'Monikulmion reunat ovat suoria janoja. Ympyrän reuna on kaareva, joten se ei ole monikulmio.'],
+['Viisikulmiossa on neljä sivua.',0,'Viisikulmiossa on viisi sivua ja viisi kärkeä.'],
+['Suorakulmion kaikki kulmat ovat suoria.',1,'Juuri siksi sitä kutsutaan suorakulmioksi: kaikki neljä kulmaa ovat suoria.'],
+['Kolmiossa voi olla kaksi suoraa kulmaa.',0,'Jos kolmiossa olisi kaksi suoraa kulmaa, kaksi sivua kulkisivat rinnakkain eivätkä koskaan kohtaisi. Kolmiossa voi olla enintään yksi suora kulma.'],
+['Nelikulmion kaikki sivut ovat aina yhtä pitkiä.',0,'Nelikulmiossa on neljä sivua, mutta ne voivat olla eripituisia. Esimerkiksi suorakulmio on nelikulmio, jonka sivut voivat olla eripituisia.']];
+
+/* ---------- Ympyrä ---------- */
+const cBase=(x=150,y=100,r=80)=>Ci(x,y,r,'f2')+Ci(x,y,4,'dot')+T(x-14,y+14,'O','lb sm');
+function gRD(){const r=R(2,9),a=Math.random()*6.28,e=[150+80*Math.cos(a),100+80*Math.sin(a)],e2=[300-e[0],200-e[1]];
+ return NUM(`Ympyrän säde on ${r} cm. Kuinka pitkä on ympyrän halkaisija?`,S(300,200,cBase()+L([150,100],e,'rd')+T(150+40*Math.cos(a)+16*Math.sin(a),100+40*Math.sin(a)-16*Math.cos(a),'r','lb lr')),2*r,'cm',
+ `Halkaisija kulkee reunalta reunalle keskipisteen kautta, joten siihen mahtuu kaksi sädettä: 2 · ${r} cm = ${2*r} cm.`,{mis:{[r]:'Vastasit säteen pituuden.',[r/2]:'Halkaisija on säteen kaksinkertainen, ei puolikas.'},fig2:()=>S(300,200,cBase()+L(e2,e,'gk')+L([150,100],e,'rd'))})}
+function gDR(){const d=2*R(2,9);return NUM(`Ympyrän halkaisija on ${d} cm. Kuinka pitkä on ympyrän säde?`,S(300,200,cBase()+L([70,100],[230,100],'rd')+T(110,86,'halkaisija','lb lr')),d/2,'cm',
+ `Säde on puolet halkaisijasta: ${d} cm : 2 = ${d/2} cm.`,{mis:{[2*d]:'Kerroit kahdella. Säde on halkaisijaa lyhyempi, joten halkaisija jaetaan kahdella.'}})}
+function gPart(){const m=pick(['säde','halkaisija','keskipiste']),a=Math.random()*6.28,e=[150+80*Math.cos(a),100+80*Math.sin(a)];
+ const s=m==='säde'?L([150,100],e,'rd'):m==='halkaisija'?L([300-e[0],200-e[1]],e,'rd'):Ci(150,100,8,'rdf');
+ const why={säde:'Jana alkaa ympyrän keskipisteestä ja päättyy ympyrän reunalle. Sellainen jana on säde.',halkaisija:'Jana kulkee ympyrän reunalta toiselle reunalle keskipisteen kautta. Sellainen jana on halkaisija.',keskipiste:'Piste on ympyrän keskellä: jokainen ympyrän reunan piste on yhtä kaukana siitä. Se on keskipiste.'}[m];
+ return MC(`Mikä punaisella merkitty ${m==='keskipiste'?'piste':'jana'} on?`,S(300,200,Ci(150,100,80,'f2')+Ci(150,100,4,'dot')+s),m,['säde','halkaisija','keskipiste'].filter(x=>x!==m),why,{keep:1})}
+function gGridC(){const r=R(2,4),w=pick(['halkaisija','säde']);let g='';for(let i=0;i<=11;i++)g+=L([i*20,0],[i*20,220],'gr')+L([0,i*20],[220,i*20],'gr');
+ const ans=w==='säde'?r:2*r;return NUM(`Yksi ruutu on 1 cm. Kuinka pitkä on ympyrän ${w}?`,S(220,220,g+Ci(110,110,r*20,'f2')+Ci(110,110,4,'dot')),ans,'cm',
+ `Keskipisteestä ympyrän reunalle on ${r} ruutua, joten säde on ${r} cm. ${w==='halkaisija'?`Halkaisija on kaksi sädettä: 2 · ${r} cm = ${2*r} cm.`:'Halkaisija olisi tästä kaksi kertaa pidempi.'}`,
+ {fig2:()=>S(220,220,g+Ci(110,110,r*20,'f2')+(w==='säde'?L([110,110],[110+r*20,110],'gk'):L([110-r*20,110],[110+r*20,110],'gk'))+Ci(110,110,4,'dot'))})}
+function gCmpC(){const ra=R(2,6),db=pick([2*ra,2*ra+2,Math.max(2,2*ra-2)]),k=db>2*ra?'Ympyrä B':db<2*ra?'Ympyrä A':'Yhtä suuret';
+ return MC(`Ympyrän A säde on ${ra} cm. Ympyrän B halkaisija on ${db} cm. Kumpi ympyrä on suurempi?`,'',k,['Ympyrä A','Ympyrä B','Yhtä suuret'].filter(x=>x!==k),
+ `Vertaa samoja asioita: ympyrän A halkaisija on 2 · ${ra} cm = ${2*ra} cm ja ympyrän B halkaisija on ${db} cm. ${k==='Yhtä suuret'?'Halkaisijat ovat yhtä pitkät, joten ympyrät ovat yhtä suuret.':`Siksi ${k.toLowerCase()} on suurempi.`}`,{keep:1})}
+function gHarp(){const k=R(2,7);return NUM(`Harpin kärkien väli on ${k} cm. Kuinka pitkä on harpilla piirretyn ympyrän halkaisija?`,'',2*k,'cm',
+ `Harpin terävä kärki on ympyrän keskipisteessä ja lyijykynä piirtää reunaa. Kärkien väli on siis ympyrän säde (${k} cm). Halkaisija on kaksi sädettä: ${2*k} cm.`,{mis:{[k]:`${k} cm on säde. Kysyttiin halkaisijaa.`}})}
+const TF2=[['Saman ympyrän kaikki säteet ovat yhtä pitkiä.',1,'Jokainen ympyrän reunan piste on yhtä kaukana keskipisteestä, joten kaikki säteet ovat yhtä pitkiä.'],
+['Halkaisija kulkee ympyrän keskipisteen kautta.',1,'Halkaisija on jana, joka kulkee reunalta reunalle aina keskipisteen kautta.'],
+['Säde on kaksi kertaa niin pitkä kuin halkaisija.',0,'Toisin päin: halkaisija on kaksi kertaa niin pitkä kuin säde. Säde on puolet halkaisijasta.'],
+['Ympyrässä on neljä kulmaa.',0,'Ympyrän reuna on kaareva, joten siinä ei ole yhtään kulmaa eikä kärkeä.'],
+['Ympyrän voi piirtää tarkasti harpilla.',1,'Harppi pitää lyijykynän koko ajan yhtä kaukana keskipisteestä, ja siksi syntyy ympyrä.']];
+
+/* ---------- Kappaleet ---------- */
+function box(x,y,w,h,dx,dy){const a=[x,y],b=[x+w,y],c=[x+w,y+h],d=[x,y+h],o=p=>[p[0]+dx,p[1]-dy];return P([a,b,c,d],'f1')+P([a,o(a),o(b),b],'f2')+P([b,o(b),o(c),c],'f3')+L(o(d),o(a),'hid')+L(o(d),o(c),'hid')+L(o(d),d,'hid')}
+const pyr=()=>{const A=[30,152],B=[140,152],C=[188,112],D=[78,112],E=[108,22];return P([A,B,E],'f1')+P([B,C,E],'f3')+L(D,A,'hid')+L(D,C,'hid')+L(D,E,'hid')};
+const pri=()=>{const A=[25,150],B=[115,150],C=[70,72],o=p=>[p[0]+62,p[1]-36],A2=o(A);return P([B,o(B),o(C),C],'f3')+P([A,B,C],'f1')+L(A2,A,'hid')+L(A2,o(B),'hid')+L(A2,o(C),'hid')};
+const cyl=()=>`<path class="f1" d="M50 42 V140 A60 17 0 0 0 170 140 V42 Z"/><ellipse class="f2" cx="110" cy="42" rx="60" ry="17"/><path class="hid" d="M50 140 A60 17 0 0 1 170 140"/>`;
+const cone=()=>`<path class="f1" d="M50 145 L110 18 L170 145 A60 17 0 0 1 50 145 Z"/><path class="hid" d="M50 145 A60 17 0 0 1 170 145"/>`;
+const sph=()=>`${Ci(110,92,72,'f1')}<path class="ln" d="M38 92 A72 20 0 0 0 182 92"/><path class="hid" d="M38 92 A72 20 0 0 1 182 92"/><ellipse class="shine" cx="82" cy="60" rx="18" ry="10" transform="rotate(-30 82 60)"/>`;
+const E12='4 särmää ylätahkon reunoilla, 4 alatahkon reunoilla ja 4 pystysuoraa särmää: yhteensä 12.',V8='4 kärkeä ylhäällä ja 4 alhaalla: yhteensä 8.';
+const SOL={kuutio:{n:'kuutio',g:'kuution',p:1,f:6,e:12,v:8,fs:'kuusi samankokoista neliötä',d:()=>box(45,72,84,84,42,36),id:'Kaikki kuusi tahkoa ovat samankokoisia neliöitä.',ee:E12,vv:V8},
+sarmio:{n:'suorakulmainen särmiö',g:'suorakulmaisen särmiön',p:1,f:6,e:12,v:8,fs:'kuusi suorakulmiota',d:()=>box(22,88,130,62,48,40),id:'Kaikki kuusi tahkoa ovat suorakulmioita, mutta ne eivät ole kaikki samankokoisia neliöitä.',ee:E12,vv:V8},
+pyramidi:{n:'pyramidi',g:'pyramidin',p:1,f:5,e:8,v:5,fs:'neliö ja neljä kolmiota',d:pyr,id:'Pohjana on neliö, ja neljä kolmiota kohtaavat ylhäällä huipussa.',ee:'4 särmää pohjan reunoilla ja 4 särmää, jotka nousevat huipulle: yhteensä 8.',vv:'4 kärkeä pohjassa ja 1 huipussa: yhteensä 5.'},
+prisma:{n:'kolmiopohjainen särmiö',g:'kolmiopohjaisen särmiön',p:1,f:5,e:9,v:6,fs:'kaksi kolmiota ja kolme suorakulmiota',d:pri,id:'Päädyt ovat kolmioita ja sivut suorakulmioita.',ee:'3 särmää kummankin kolmiopäädyn reunoilla ja 3 särmää päädystä toiseen: yhteensä 9.',vv:'3 kärkeä kummassakin kolmiopäädyssä: yhteensä 6.'},
+lierio:{n:'lieriö',g:'lieriön',p:0,fs:'kaksi ympyrää ja suorakulmio, joka kääritään putkeksi',d:cyl,id:'Pohja ja kansi ovat ympyröitä, ja niiden välissä on kaareva pinta.'},
+kartio:{n:'kartio',g:'kartion',p:0,d:cone,id:'Pohja on ympyrä, ja kaareva pinta kapenee ylös yhteen kärkeen.'},
+pallo:{n:'pallo',g:'pallon',p:0,d:sph,id:'Pallo on joka puolelta pyöreä: sillä ei ole tahkoja, särmiä eikä kärkiä.'}};
+const SK=Object.keys(SOL),POLY=SK.filter(k=>SOL[k].p),CURV=SK.filter(k=>!SOL[k].p);
+const solid=k=>S(220,180,SOL[k].d());
+const NET={kuutio:()=>[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]].map(([c,r])=>Rc(42+c*44,34+r*44,44,44)).join(''),
+sarmio:()=>{let s='',x=46;[56,28,56,28].forEach(k=>{s+=Rc(x,78,k,44);x+=k});return s+Rc(46,50,56,28,'f2')+Rc(46,122,56,28,'f2')},
+pyramidi:()=>Rc(100,70,60,60)+P([[100,70],[160,70],[130,22]],'f2')+P([[100,130],[160,130],[130,178]],'f2')+P([[100,70],[100,130],[52,100]],'f2')+P([[160,70],[160,130],[208,100]],'f2'),
+prisma:()=>Rc(58,60,48,80)+Rc(106,60,48,80)+Rc(154,60,48,80)+P([[106,60],[154,60],[130,18.4]],'f2')+P([[106,140],[154,140],[130,181.6]],'f2'),
+lierio:()=>Rc(55,68,150,64)+Ci(130,44,24,'f2')+Ci(130,156,24,'f2'),
+kartio:()=>`<path class="f2" d="M130 12 L216.6 62 A100 100 0 0 1 43.4 62 Z"/>`+Ci(130,145.3,33.3,'f1')};
+const NWHY={kuutio:'Verkossa on kuusi samankokoista neliötä. Kun ne taitetaan, syntyy kuutio.',sarmio:'Verkossa on kuusi suorakulmiota, jotka eivät ole kaikki neliöitä. Niistä taittuu suorakulmainen särmiö.',pyramidi:'Keskellä on neliö, ja sen jokaisella sivulla on kolmio. Kolmiot taittuvat ylös ja kohtaavat huipussa: syntyy pyramidi.',prisma:'Verkossa on kolme suorakulmiota ja kaksi kolmiota. Kolmioista tulee päädyt: syntyy kolmiopohjainen särmiö.',lierio:'Suorakulmio kääritään putkeksi, ja kahdesta ympyrästä tulee pohja ja kansi: syntyy lieriö.',kartio:'Ympyrän palasta kääritään tötterö, ja ympyrästä tulee pohja: syntyy kartio.'};
+function gNet(){const k=pick(Object.keys(NET));return MC('Minkä kappaleen tästä verkosta voi taitella?',S(260,200,NET[k]()),SOL[k].n,shuf(Object.keys(NET).filter(x=>x!==k)).slice(0,3).map(x=>SOL[x].n),NWHY[k],{fig2:()=>S(500,200,NET[k]()+G(275,10,SOL[k].d()))})}
+const mini=cells=>{const W=Math.max(...cells.map(c=>c[0]))+1,H=Math.max(...cells.map(c=>c[1]))+1,ox=(116-W*22)/2,oy=(72-H*22)/2;return S(116,72,cells.map(([c,r])=>Rc(ox+c*22,oy+r*22,22,22)).join(''))};
+function gCubeNet(){const row=[0,1,2,3].map(c=>[c,1]),a=R(0,3),b=R(0,3),ok=[...row,[a,0],[b,2]];let c1=R(0,3),c2=(c1+R(1,3))%4;
+ const bad=shuf([[...row,[c1,0],[c2,0]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[[0,1],[1,1],[2,1],[3,1],[4,1],[R(0,4),0]],[[0,0],[1,0],[0,1],[1,1],[2,1],[3,1]]]).slice(0,3);
+ return MC('Mistä verkosta voi taitella kuution?','',mini(ok),bad.map(mini),'Kun oikea verkko taitetaan, jokainen kuudesta neliöstä tulee eri tahkoksi. Muissa verkoissa kaksi neliötä menisi päällekkäin, ja jokin tahko jäisi puuttumaan. Vinkki: kuution verkossa ei voi olla 2 × 2 -neliöryhmää eikä viittä neliötä samassa rivissä.',{svgo:1,ans:'vihreällä merkitty verkko'})}
+function gFaces(){const k=pick(POLY),s=SOL[k];return NUM(`Montako tahkoa kappaleella on? (${s.n})`,solid(k),s.f,'',`${s.n[0].toUpperCase()+s.n.slice(1)}n tahkot ovat ${s.fs}: yhteensä ${s.f} tahkoa. Muista laskea myös piiloon jäävät tahkot takana ja pohjassa.`.replace('suorakulmainen särmiön','suorakulmaisen särmiön').replace('kolmiopohjainen särmiön','kolmiopohjaisen särmiön'))}
+function gFaceShapes(){const ks=[...POLY,'lierio'],k=pick(ks);return MC(`Mistä tasokuvioista ${SOL[k].g} pinta koostuu?`,solid(k),SOL[k].fs,shuf(ks.filter(x=>x!==k&&SOL[x].fs!==SOL[k].fs)).slice(0,3).map(x=>SOL[x].fs),`${SOL[k].id} Kun ${SOL[k].g} pinta levitetään verkoksi, saadaan ${SOL[k].fs}.`)}
+const TF3=[['Kuution kaikki tahkot ovat neliöitä.',1,'Kuutiossa on kuusi tahkoa, ja ne ovat kaikki samankokoisia neliöitä.'],
+['Lieriön verkossa on kaksi ympyrää.',1,'Lieriön pohja ja kansi ovat ympyröitä. Lisäksi verkossa on suorakulmio, josta tulee kaareva vaippa.'],
+['Pyramidin sivutahkot ovat kolmioita.',1,'Pyramidin sivut ovat kolmioita, jotka kohtaavat ylhäällä huipussa.'],
+['Kartion verkossa on kaksi ympyrää.',0,'Kartiolla on vain yksi ympyrä, pohja. Kaareva pinta tehdään ympyrän palasta, joka kääritään tötteröksi.'],
+['Suorakulmaisen särmiön tahkot ovat kolmioita.',0,'Suorakulmaisen särmiön kaikki kuusi tahkoa ovat suorakulmioita.']];
+
+/* ---------- Luokittelu ---------- */
+function gSolidName(){const k=pick(SK);return MC('Mikä kappale kuvassa on?',solid(k),SOL[k].n,shuf(SK.filter(x=>x!==k)).slice(0,3).map(x=>SOL[x].n),`${SOL[k].id} Kappale on ${SOL[k].n}.`)}
+const OBJ=[['säilyketölkki','lierio'],['jalkapallo','pallo'],['jäätelötötterö','kartio'],['noppa','kuutio'],['kenkälaatikko','sarmio'],['liikennekartio','kartio'],['appelsiini','pallo'],['wc-paperirulla','lierio'],['sokeripala','kuutio'],['tiiliskivi','sarmio'],['harjateltta','prisma'],['Egyptin pyramidit','pyramidi'],['kynttilä','lierio']];
+function gObj(){const[o,k]=pick(OBJ);return MC(`Minkä kappaleen muotoinen on ${o}?`,'',SOL[k].n,shuf(SK.filter(x=>x!==k)).slice(0,3).map(x=>SOL[x].n),`${o[0].toUpperCase()+o.slice(1)} on ${SOL[k].g} muotoinen. ${SOL[k].id}`,{fig2:()=>solid(k),nofig:1})}
+function gRoll(){const k=pick(CURV);return MC('Mikä kappaleista voi vieriä?','',solid(k),shuf(POLY).slice(0,3).map(solid),`Vain kappale, jossa on kaareva pinta, voi vieriä. Kuvan ${SOL[k].n} vierii. Kappaleet, joissa on pelkkiä tasaisia tahkoja, kaatuvat tahkolta toiselle eivätkä vieri.`,{svgo:1,ans:SOL[k].n})}
+function gPoly(){const k=pick(POLY);return MC('Mikä kappaleista on monitahokas?','',solid(k),CURV.map(solid),`Monitahokkaan kaikki pinnat ovat tasaisia monikulmioita eli tahkoja. Kuvan ${SOL[k].n} on monitahokas. Lieriössä, kartiossa ja pallossa on kaareva pinta, joten ne eivät ole monitahokkaita.`,{svgo:1,ans:SOL[k].n})}
+function gGroup(){const k=pick(SK),a=SOL[k].p?'Monitahokkaat':'Kappaleet, joissa on kaareva pinta';return MC('Kumpaan ryhmään kappale kuuluu?',solid(k),a,[SOL[k].p?'Kappaleet, joissa on kaareva pinta':'Monitahokkaat'],`Kappale on ${SOL[k].n}. ${SOL[k].id} ${SOL[k].p?'Kaikki pinnat ovat tasaisia tahkoja, joten se on monitahokas.':'Siinä on kaareva pinta, joten se ei ole monitahokas.'}`,{keep:1})}
+function gEV(){const k=pick(POLY),s=SOL[k],e=Math.random()<.5;return NUM(`Montako ${e?'särmää':'kärkeä'} kappaleella on? (${s.n})`,solid(k),e?s.e:s.v,'',`${e?'Särmä on viiva, jossa kaksi tahkoa kohtaa':'Kärki on piste, jossa särmät kohtaavat'}. ${s.n[0].toUpperCase()+s.n.slice(1)}: ${e?s.ee:s.vv} Katkoviivat ovat piiloon jääviä särmiä – nekin lasketaan.`)}
+const RID=[['Minulla on kuusi tahkoa, ja ne kaikki ovat samankokoisia neliöitä.','kuutio'],['Minulla on ympyrän muotoinen pohja ja yksi terävä kärki.','kartio'],['Minulla ei ole yhtään tahkoa, särmää eikä kärkeä, ja vierin joka suuntaan.','pallo'],['Minulla on kaksi ympyrän muotoista pintaa, ja vierin suoraan eteenpäin.','lierio'],['Pohjani on neliö, ja neljä kolmiota kohtaa huipussani.','pyramidi'],['Minulla on kuusi suorakulmion muotoista tahkoa, ja muistutan kenkälaatikkoa.','sarmio'],['Päätyni ovat kolmioita ja kyljet suorakulmioita.','prisma']];
+function gRiddle(){const[t,k]=pick(RID);return MC(`Arvoitus: ${t} Mikä kappale olen?`,'',SOL[k].n,shuf(SK.filter(x=>x!==k)).slice(0,3).map(x=>SOL[x].n),`${SOL[k].id} Arvoituksen kappale on ${SOL[k].n}.`,{fig2:()=>solid(k),nofig:1})}
+
+/* ---------- Symmetria ---------- */
+function gPaint(){const v=Math.random()<.6,cols=v?8:6,rows=v?6:8,half=v?(c,r)=>c<4:(c,r)=>r<4,m=v?(c,r)=>[7-c,r]:(c,r)=>[c,7-r];
+ const s=new Set([(v?[3,R(1,4)]:[R(1,4),3]).join()]),n=R(4,7);let g=0;
+ while(s.size<n&&g++<300){const a=pick([...s]).split(',').map(Number),d=pick([[1,0],[-1,0],[0,1],[0,-1]]),c=a[0]+d[0],r=a[1]+d[1];if(c>=0&&r>=0&&c<cols&&r<rows&&half(c,r))s.add(c+','+r)}
+ const given=[...s].map(k=>k.split(',').map(Number));
+ return {t:'paint',q:'Väritä ruudut niin, että kuvio on symmetrinen punaisen symmetria-akselin suhteen.',v,cols,rows,cs:30,half,given,target:new Set(given.map(([c,r])=>m(c,r).join())),U:new Set(),
+ ans:'vihreällä merkityt ruudut',why:`Jokainen keltainen ruutu peilataan akselin toiselle puolelle täsmälleen yhtä kauas akselista. Akselin vieressä oleva ruutu saa parikseen ruudun heti akselin toiselta puolelta. Vihreällä reunalla on ruudut, jotka puuttuivat${''}, ja ruksilla ruudut, joita ei olisi pitänyt värittää.`}}
+function paintSVG(q,rev){const{cols,rows,cs}=q,W=cols*cs+20,H=rows*cs+20,GV=new Set(q.given.map(c=>c.join()));let s='';
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const k=c+','+r,x=10+c*cs,y=10+r*cs;
+  if(GV.has(k))s+=Rc(x,y,cs,cs,'cell');else if(q.half(c,r))s+=Rc(x,y,cs,cs,'gc');
+  else{const iT=q.target.has(k),iU=q.U.has(k),cl=rev?(iT&&iU?'pc on':iT?'miss':iU?'ext':'pc'):(iU?'pc on':'pc');s+=`<rect class="${cl}" data-k="${k}" x="${x}" y="${y}" width="${cs}" height="${cs}"/>`;if(rev&&cl==='ext')s+=L([x+8,y+8],[x+cs-8,y+cs-8],'rd')+L([x+cs-8,y+8],[x+8,y+cs-8],'rd')}}
+ return S(W,H,s+(q.v?L([10+4*cs,2],[10+4*cs,H-2],'ax'):L([2,10+4*cs],[W-2,10+4*cs],'ax')))}
+const REC=[[60,50],[240,50],[240,150],[60,150]],ISO=[[70,170],[230,170],[150,30]];
+const AXQ=[[P(REC),[[150,25],[150,175]],1,'Jos suorakulmio taitetaan tätä suoraa pitkin, puolikkaat menevät täsmälleen päällekkäin.'],
+[P(REC),[[35,100],[265,100]],1,'Jos suorakulmio taitetaan tätä suoraa pitkin, puolikkaat menevät täsmälleen päällekkäin.'],
+[P(REC),[[42,40],[258,160]],0,'Lävistäjä jakaa suorakulmion kahteen yhtä suureen kolmioon, mutta ne eivät ole toistensa peilikuvia: jos suorakulmion taittaa lävistäjää pitkin, kulmat eivät osu päällekkäin.'],
+[P([[85,35],[215,35],[215,165],[85,165]]),[[70,20],[230,180]],1,'Neliön sivut ovat kaikki yhtä pitkiä, joten neliön voi taittaa lävistäjää pitkin niin, että puolikkaat menevät päällekkäin.'],
+[P(ISO),[[150,15],[150,185]],1,'Tasakylkisen kolmion voi taittaa keskeltä niin, että puolikkaat menevät täsmälleen päällekkäin.'],
+[P(ISO),[[120,15],[120,185]],0,'Suora ei kulje kolmion keskeltä: suoran eri puolille jää erikokoiset osat.'],
+[P([[60,170],[60,40],[240,170]]),[[150,20],[150,185]],0,'Suoran eri puolille jää erimuotoiset osat, eivätkä ne ole toistensa peilikuvia.'],
+[P([[60,30],[130,30],[130,120],[240,120],[240,180],[60,180]]),[[150,15],[150,190]],0,'L-kirjaimen muotoisen kuvion puolikkaat ovat erimuotoiset, joten ne eivät mene taitettaessa päällekkäin.'],
+[Ci(150,100,75),[[90,25],[210,175]],1,'Suora kulkee ympyrän keskipisteen kautta. Jokainen ympyrän halkaisija on symmetria-akseli.'],
+[P(reg(6,150,100,80,0)),[[50,100],[250,100]],1,'Suora kulkee säännöllisen kuusikulmion kahden vastakkaisen kärjen kautta, ja puolikkaat ovat toistensa peilikuvia.']];
+function gAxis(){const[s,l,y,w]=pick(AXQ);return MC('Onko punainen katkoviiva kuvion symmetria-akseli?',S(300,200,s+L(l[0],l[1],'ax')),y?'Kyllä':'Ei',[y?'Ei':'Kyllä'],w,{keep:1})}
+const axL=(n,cx,cy,r,rt)=>[...Array(n)].map((_,k)=>{const a=rt+k*Math.PI/n;return L([cx-Math.cos(a)*r,cy-Math.sin(a)*r],[cx+Math.cos(a)*r,cy+Math.sin(a)*r],'ax')}).join('');
+const NAX=[[P(reg(4,150,100,85,-Math.PI/4)),4,axL(4,150,100,100,-Math.PI/4),'Neliöllä on 4 symmetria-akselia: pystysuora, vaakasuora ja kaksi lävistäjää.'],
+[P(REC),2,L([150,30],[150,170],'ax')+L([40,100],[260,100],'ax'),'Suorakulmiolla on 2 symmetria-akselia: pystysuora ja vaakasuora keskiviiva. Lävistäjät eivät ole suorakulmion symmetria-akseleita.'],
+[P(reg(3,150,112,88)),3,axL(3,150,112,95,-Math.PI/2),'Tasasivuisella kolmiolla on 3 symmetria-akselia: jokaisesta kärjestä vastakkaisen sivun keskelle.'],
+[P([[80,170],[220,170],[150,25]]),1,L([150,15],[150,185],'ax'),'Tasakylkisellä kolmiolla on 1 symmetria-akseli: huipusta kannan keskelle.'],
+[P([[60,160],[240,160],[195,50],[105,50]]),1,L([150,35],[150,180],'ax'),'Tällä puolisuunnikkaalla on 1 symmetria-akseli, pystysuora keskiviiva.'],
+[P([[40,170],[260,160],[110,40]]),0,'','Kolmion kaikki sivut ovat eripituisia. Sitä ei voi taittaa mistään kohtaa niin, että puolikkaat menisivät päällekkäin, joten symmetria-akseleita on 0.']];
+function gNAx(){const[s,n,ax,w]=pick(NAX);return NUM('Montako symmetria-akselia kuviolla on?',S(300,200,s),n,'',w,{fig2:()=>S(300,200,s+ax)})}
+function gLetter(){const k=pick(['A','H','M','O','T','U','V','W','X','Y']),wr=shuf(['F','G','J','L','N','P','R','S','Z']).slice(0,3);
+ return MC('Mikä kirjaimista on symmetrinen pystysuoran symmetria-akselin suhteen?','',`<span class="lt">${k}</span>`,wr.map(x=>`<span class="lt">${x}</span>`),`Kun kirjaimen ${k} keskelle piirretään pystysuora viiva, vasen ja oikea puoli ovat toistensa peilikuvia. Kirjaimissa ${wr.join(', ')} puolet eivät ole samanlaiset.`,{ans:k,fig2:()=>S(160,140,T(80,72,k,'big2')+L([80,8],[80,132],'ax')),nofig:1})}
+
+/* ---------- Koordinatisto ---------- */
+const cp=(x,y)=>[34+24*x,226-24*y];
+function cgrid(inner='',hits=false){let s='';for(let i=0;i<=8;i++){s+=L(cp(i,0),cp(i,8.3),'gr')+L(cp(0,i),cp(8.3,i),'gr')+T(cp(i,0)[0],cp(i,0)[1]+14,i,'lb sm');if(i)s+=T(cp(0,i)[0]-13,cp(0,i)[1],i,'lb sm')}
+ s+=L(cp(0,0),cp(8.7,0),'grb')+L(cp(0,0),cp(0,8.7),'grb')+P([[247,226],[238,221],[238,231]],'dot')+P([[34,5],[29,14],[39,14]],'dot')+T(242,210,'x','lb')+T(50,10,'y','lb')+inner;
+ if(hits)for(let x=0;x<=8;x++)for(let y=0;y<=8;y++){const[a,b]=cp(x,y);s+=`<circle class="hit" data-x="${x}" data-y="${y}" cx="${a}" cy="${b}" r="11"/>`}
+ return S(252,250,s)}
+const pt=(x,y,l,c='dot')=>{const[a,b]=cp(x,y);return Ci(a,b,6,c)+(l?T(a+12,b-12,l,'lb'):'')};
+const route=(x,y)=>`<polyline class="route" points="${cp(0,0)} ${cp(x,0)} ${cp(x,y)}"/>`;
+const hw=(x,y)=>`Lähde origosta (0, 0). Kulje ensin x-akselin suuntaan oikealle ${x} ruutua ja sitten ylöspäin ${y} ruutua.`;
+const SWP='Vaihdoit x:n ja y:n paikkaa. Ensin kerrotaan aina vaakasuunta (x) ja vasta sitten pystysuunta (y).';
+function rXY(){let x=R(1,8),y=R(1,8);while(y===x)y=R(0,8);return[x,y]}
+function gRead(){const[x,y]=rXY();return{t:'xy',q:'Mitkä ovat pisteen A koordinaatit?',fig:cgrid(pt(x,y,'A')),x,y,ans:`(${x}, ${y})`,why:`${hw(x,y)} Pisteen A koordinaatit ovat (${x}, ${y}).`,fig2:()=>cgrid(route(x,y)+pt(x,y,'A','okf'))}}
+function clickQ(q,x,y,why,inner=''){return{t:'click',q,fig:cgrid(inner,true),x,y,ans:`(${x}, ${y})`,why,fig2:(u)=>cgrid(inner+route(x,y)+(u&&(u[0]!==x||u[1]!==y)?pt(u[0],u[1],'','rdf'):'')+pt(x,y,'','okf'))}}
+function gClick(){const[x,y]=rXY();return clickQ(`Napauta koordinaatistosta piste (${x}, ${y}).`,x,y,`${hw(x,y)} Siinä on piste (${x}, ${y}). Vihreä piste on oikea paikka.`)}
+function gLetAt(){const[x,y]=rXY(),ps=[[x,y]];if(!ps.some(p=>p[0]===y&&p[1]===x))ps.push([y,x]);while(ps.length<4){const p=[R(1,8),R(1,8)];if(!ps.some(q=>q[0]===p[0]&&q[1]===p[1]))ps.push(p)}
+ const lab=shuf(['A','B','C','D']),k=lab[0];return MC(`Mikä piste on kohdassa (${x}, ${y})?`,cgrid(ps.map((p,i)=>pt(p[0],p[1],lab[i])).join('')),k,['A','B','C','D'].filter(l=>l!==k),`${hw(x,y)} Siellä on piste ${k}.${ps[1][0]===y&&ps[1][1]===x?` Piste ${lab[1]} on kohdassa (${y}, ${x}) – siinä x ja y ovat vaihtaneet paikkaa.`:''}`,{fig2:()=>cgrid(route(x,y)+ps.map((p,i)=>pt(p[0],p[1],lab[i],i?'dot':'okf')).join(''))})}
+const CON=[()=>MC('Mitkä ovat origon koordinaatit?',cgrid(),'(0, 0)',['(1, 1)','(0, 1)','(1, 0)'],'Origo on kohta, jossa x-akseli ja y-akseli kohtaavat. Siinä ei ole kuljettu yhtään oikealle eikä ylös, joten molemmat koordinaatit ovat 0.'),
+()=>MC('Kumpi koordinaatti kirjoitetaan sulkeisiin ensin?','','x-koordinaatti (vaakasuunta)',['y-koordinaatti (pystysuunta)'],'Ensin kerrotaan, kuinka paljon kuljetaan vaakasuoraan x-akselin suuntaan, ja sitten kuinka paljon ylös y-akselin suuntaan. Muistisääntö: x ennen y:tä, kuten aakkosissa.',{keep:1}),
+()=>MC('Mikä koordinaattiakseli on vaakasuora?',cgrid(),'x-akseli',['y-akseli'],'x-akseli kulkee vaakasuoraan vasemmalta oikealle. y-akseli on pystysuora ja kulkee alhaalta ylös.',{keep:1}),
+()=>MC('Pisteen y-koordinaatti on 0. Missä piste on?',cgrid(),'x-akselilla',['y-akselilla','origon yläpuolella'],'Kun y-koordinaatti on 0, ylöspäin ei kuljeta ollenkaan. Piste jää siis x-akselille.')];
+function gCon(){return pick(CON)()}
+function gRectD(){const x1=R(0,4),x2=R(x1+2,8),y1=R(0,4),y2=R(y1+2,8),inner=`<polyline class="ln" points="${cp(x1,y1)} ${cp(x2,y1)} ${cp(x2,y2)}"/>`+pt(x1,y1,'A')+pt(x2,y1,'B')+pt(x2,y2,'C');
+ return clickQ(`Pisteet A, B ja C ovat suorakulmion kärjet. Napauta kohtaa, johon tulee neljäs kärki D.`,x1,y2,`Kärki D on suoraan A:n yläpuolella (sama x kuin A:lla eli ${x1}) ja samalla korkeudella kuin C (sama y kuin C:llä eli ${y2}). Siksi D = (${x1}, ${y2}).`,inner)}
+function gMove(){const x=R(1,7),y=R(1,7),dx=R(-x,8-x)||1,dy=R(-y,8-y)||1,nx=x+dx,ny=y+dy,hz=`${Math.abs(dx)} ruutua ${dx>0?'oikealle':'vasemmalle'}`,vt=`${Math.abs(dy)} ruutua ${dy>0?'ylös':'alas'}`;
+ return clickQ(`Piste A on kohdassa (${x}, ${y}). Siirrä sitä ${hz} ja ${vt}. Napauta kohtaa, johon piste päätyy.`,nx,ny,`Kun piste siirtyy ${hz}, x muuttuu: ${x} ${dx>0?'+':'−'} ${Math.abs(dx)} = ${nx}. Kun se siirtyy ${vt}, y muuttuu: ${y} ${dy>0?'+':'−'} ${Math.abs(dy)} = ${ny}. Uusi paikka on (${nx}, ${ny}).`,pt(x,y,'A'))}
+
+/* ---------- Pinta-ala ---------- */
+function polyo(n,W,H){const s=new Set([`${W>>1},${H>>1}`]);let g=0;while(s.size<n&&g++<500){const a=pick([...s]).split(',').map(Number),d=pick([[1,0],[-1,0],[0,1],[0,-1]]),x=a[0]+d[0],y=a[1]+d[1];if(x>=0&&y>=0&&x<W&&y<H)s.add(x+','+y)}return[...s].map(k=>k.split(',').map(Number))}
+function cells(cs,W,H,sz,ox=10,oy=10,nums=false){let s='';for(let i=0;i<=W;i++)s+=L([ox+i*sz,oy],[ox+i*sz,oy+H*sz],'gr');for(let j=0;j<=H;j++)s+=L([ox,oy+j*sz],[ox+W*sz,oy+j*sz],'gr');
+ return s+cs.map(([x,y],i)=>Rc(ox+x*sz,oy+y*sz,sz,sz,'cell')+(nums?T(ox+x*sz+sz/2,oy+y*sz+sz/2,i+1,'lb sm'):'')).join('')}
+function gCountA(){const c=polyo(R(6,14),8,6);return NUM('Yksi ruutu on pinta-alan mittayksikkö. Mikä on kuvion pinta-ala ruutuina?',S(228,176,cells(c,8,6,26)),c.length,'ruutua',`Pinta-ala kertoo, kuinka monta ruutua kuvion sisään mahtuu. Ruudut on numeroitu: niitä on ${c.length}, joten pinta-ala on ${c.length} ruutua.`,{fig2:()=>S(228,176,cells(c,8,6,26,10,10,true))})}
+function gTri(){let a,b;do{a=R(2,6);b=R(2,5)}while(a*b%2);const o=[10+26,10+5*26],p=[[o[0],o[1]],[o[0]+a*26,o[1]],[o[0],o[1]-b*26]],g=cells([],8,6,26);
+ return NUM('Mikä on kolmion pinta-ala ruutuina?',S(228,176,g+P(p,'cell')),a*b/2,'ruutua',`Kolmio on tasan puolet suorakulmiosta, jonka koko on ${a} × ${b} ruutua. Suorakulmiossa on ${a} · ${b} = ${a*b} ruutua, joten kolmion pinta-ala on ${a*b} : 2 = ${a*b/2} ruutua. (Kaksi puolikasta ruutua on yhteensä yksi ruutu.)`,{mis:{[a*b]:'Tuo on koko suorakulmion pinta-ala. Kolmio on siitä puolet.'},fig2:()=>S(228,176,g+Rc(o[0],o[1]-b*26,a*26,b*26,'ax')+P(p,'cell'))})}
+function gCmpA(){const na=R(6,11),nb=Math.random()<.34?na:Math.min(12,Math.max(5,na+pick([-2,-1,1,2]))),A=polyo(na,5,5),B=polyo(nb,5,5),k=na>nb?'A':nb>na?'B':'Yhtä suuret';
+ const fig=nm=>S(300,170,T(70,12,'A')+T(220,12,'B')+cells(A,5,5,26,5,28,nm)+cells(B,5,5,26,155,28,nm));
+ return MC('Kummalla kuviolla on suurempi pinta-ala?',fig(false),k,['A','B','Yhtä suuret'].filter(x=>x!==k),`Laske ruudut: kuviossa A on ${na} ruutua ja kuviossa B ${nb} ruutua. ${k==='Yhtä suuret'?'Kuviot ovat erimuotoisia, mutta niiden pinta-alat ovat yhtä suuret.':`Kuviolla ${k} on suurempi pinta-ala.`}`,{keep:1,fig2:()=>fig(true)})}
+const UN=[['Mikä yksikkö sopii pinta-alalle?','cm²',['cm','kg','l'],'Pinta-ala ilmoitetaan neliöyksiköissä, esimerkiksi neliösenttimetreinä (cm²). Senttimetri (cm) on pituuden yksikkö.'],
+['Luokkahuoneen lattian pinta-ala on noin 60 ___.','m²',['cm²','m','km'],'Iso pinta-ala, kuten lattia, mitataan neliömetreinä (m²). 60 cm² olisi vain kämmenen kokoinen ala.'],
+['Postimerkin pinta-ala on noin 6 ___.','cm²',['m²','cm','km²'],'Pieni pinta-ala mitataan neliösenttimetreinä (cm²). 6 m² olisi kokonaisen pienen huoneen kokoinen.'],
+['Mitä tarkoittaa 1 cm²?','neliö, jonka sivu on 1 cm',['jana, joka on 1 cm pitkä','ympyrä, jonka halkaisija on 1 cm','kuutio, jonka särmä on 1 cm'],'Yksi neliösenttimetri (1 cm²) on sellaisen neliön pinta-ala, jonka jokainen sivu on 1 cm.']];
+function gUnit(){const[q,a,w,why]=pick(UN);return MC(q,'',a,w,why)}
+const TF7=[['Pinta-ala kertoo, kuinka suuren alueen kuvio peittää.',1,'Pinta-ala on kuvion sisään jäävän alueen koko, esimerkiksi kuinka monta ruutua kuvioon mahtuu.'],
+['Pinta-ala ilmoitetaan senttimetreinä (cm).',0,'Senttimetri on pituuden yksikkö. Pinta-ala ilmoitetaan neliösenttimetreinä (cm²) tai muina neliöyksikköinä.'],
+['Kahdella erimuotoisella kuviolla voi olla sama pinta-ala.',1,'Esimerkiksi 2 × 6 ruudun ja 3 × 4 ruudun suorakulmioissa on kummassakin 12 ruutua, vaikka ne näyttävät erilaisilta.'],
+['Kun kuvio pilkotaan osiin ja osat siirretään uuteen järjestykseen, pinta-ala muuttuu.',0,'Pinta-ala ei muutu, jos mitään ei lisätä eikä poisteta. Ruutuja on yhtä monta kuin ennenkin.']];
+
+/* ---------- Suorakulmio ---------- */
+function rectFig(a,b,u){const k=Math.min(24,210/a,140/b),w=a*k,h=b*k,x=(290-w)/2,y=(190-h)/2;return S(320,200,Rc(x,y,w,h,'sh')+T(x+w/2,y+h+16,`${a} ${u}`)+T(x+w+8,y+h/2,`${b} ${u}`,'lb st'))}
+const areaW=(a,b,u)=>`Pinta-ala = pituus · leveys = ${a} ${u} · ${b} ${u} = ${a*b} ${u}². Suorakulmioon mahtuu ${b} riviä, ja jokaisessa rivissä on ${a} neliötä, joiden sivu on 1 ${u}.`;
+const perW=(a,b,u)=>`Piiri on kaikkien neljän sivun pituuksien summa: ${a} + ${b} + ${a} + ${b} = ${2*(a+b)} ${u}.`;
+function gArea(){const a=R(3,10),b=R(2,8);return NUM('Mikä on suorakulmion pinta-ala?',rectFig(a,b,'cm'),a*b,'cm²',areaW(a,b,'cm'),{mis:{[2*(a+b)]:'Laskit piirin. Pinta-ala lasketaan kertomalla: pituus · leveys.',[a+b]:'Laskit sivut yhteen. Pinta-ala saadaan kertomalla sivut keskenään.'}})}
+function gPer(){const a=R(3,10),b=R(2,8);return NUM('Mikä on suorakulmion piiri?',rectFig(a,b,'cm'),2*(a+b),'cm',perW(a,b,'cm'),{mis:{[a*b]:'Laskit pinta-alan. Piiri on reunan pituus, joten sivut lasketaan yhteen.',[a+b]:'Laskit vain kaksi sivua. Suorakulmiossa on neljä sivua: kaksi pitkää ja kaksi lyhyttä.'}})}
+function gSq(){const s=R(2,10),ar=Math.random()<.5;return NUM(`Neliön sivu on ${s} cm. Mikä on neliön ${ar?'pinta-ala':'piiri'}?`,rectFig(s,s,'cm'),ar?s*s:4*s,ar?'cm²':'cm',ar?`Pinta-ala = sivu · sivu = ${s} cm · ${s} cm = ${s*s} cm².`:`Neliön kaikki neljä sivua ovat yhtä pitkiä: ${s} + ${s} + ${s} + ${s} = 4 · ${s} = ${4*s} cm.`,{mis:ar?{[4*s]:'Laskit piirin. Pinta-ala saadaan kertomalla sivu sivulla.'}:{[s*s]:'Laskit pinta-alan. Piiri on neljän sivun summa.'}})}
+function gInvA(){const a=R(2,9),b=R(2,9);return NUM(`Suorakulmion pinta-ala on ${a*b} cm² ja toinen sivu on ${a} cm. Kuinka pitkä on toinen sivu?`,'',b,'cm',`Pinta-ala = sivu · sivu. Mieti kertolaskua ${a} · ? = ${a*b}. Koska ${a} · ${b} = ${a*b}, toinen sivu on ${b} cm. (Jakolaskuna: ${a*b} : ${a} = ${b}.)`)}
+function gInvP(){if(Math.random()<.5){const s=R(2,12);return NUM(`Neliön piiri on ${4*s} cm. Kuinka pitkä on neliön sivu?`,'',s,'cm',`Neliön neljä sivua ovat yhtä pitkiä, joten piiri jaetaan neljällä: ${4*s} cm : 4 = ${s} cm.`)}
+ const b=R(2,6),a=R(b+1,10),p=2*(a+b);return NUM(`Suorakulmion piiri on ${p} cm ja pitkä sivu on ${a} cm. Kuinka pitkä on lyhyt sivu?`,'',b,'cm',`Kaksi pitkää sivua ovat yhteensä 2 · ${a} = ${2*a} cm. Kahdelle lyhyelle sivulle jää ${p} − ${2*a} = ${2*b} cm, joten yksi lyhyt sivu on ${2*b} : 2 = ${b} cm.`)}
+function gGridR(){const a=R(2,7),b=R(2,5),ar=Math.random()<.5,c=[];for(let y=1;y<=b;y++)for(let x=1;x<=a;x++)c.push([x,y]);
+ return NUM(`Yhden ruudun sivu on 1 cm. Mikä on suorakulmion ${ar?'pinta-ala':'piiri'}?`,S(236,188,cells(c,9,7,24)),ar?a*b:2*(a+b),ar?'cm²':'cm',ar?`Suorakulmio on ${a} ruutua pitkä ja ${b} ruutua leveä. Pinta-ala on ${a} cm · ${b} cm = ${a*b} cm². Voit myös laskea ruudut: niitä on ${a*b}.`:`Kulje reunaa pitkin ja laske ruutujen sivut: ${a} + ${b} + ${a} + ${b} = ${2*(a+b)} cm.`,
+ {mis:ar?{[2*(a+b)]:'Laskit piirin. Pinta-ala on ruutujen määrä.'}:{[a*b]:'Laskit ruutujen määrän eli pinta-alan. Piiri on reunan pituus.'},fig2:ar?()=>S(236,188,cells(c,9,7,24,10,10,true)):null})}
+const SIT=[['Kuinka paljon mattoa tarvitaan peittämään koko lattia?',1],['Kuinka pitkä aita tarvitaan pihan ympäri?',0],['Kuinka paljon maalia tarvitaan seinän maalaamiseen?',1],['Kuinka pitkä nauha tarvitaan pöytäliinan reunojen ympäri?',0],['Kuinka paljon nurmikkoa kylvetään jalkapallokentälle?',1],['Kuinka pitkän matkan juokset, kun kierrät kentän reunaa kerran?',0],['Kuinka monta laattaa mahtuu kylpyhuoneen lattialle?',1],['Kuinka pitkä lista tarvitaan lattian reunoille?',0]];
+function gSit(){const[q,a]=pick(SIT);return MC(`${q} Tarvitaanko pinta-ala vai piiri?`,'',a?'pinta-ala':'piiri',[a?'piiri':'pinta-ala'],a?'Tässä peitetään koko alue, joten tarvitaan pinta-ala.':'Tässä kuljetaan tai mitataan vain reunaa pitkin, joten tarvitaan piiri.',{keep:1})}
+function gWord(){const a=R(3,9),b=R(2,a);return pick([()=>NUM(`Kasvimaa on suorakulmion muotoinen: ${a} m pitkä ja ${b} m leveä. Kuinka monta metriä aitaa tarvitaan kasvimaan ympärille?`,rectFig(a,b,'m'),2*(a+b),'m',`Aita kiertää koko reunan, joten lasketaan piiri: ${a} + ${b} + ${a} + ${b} = ${2*(a+b)} m.`,{mis:{[a*b]:'Laskit pinta-alan. Aita tulee vain reunalle, joten tarvitaan piiri.'}}),
+ ()=>NUM(`Huoneen lattia on ${a} m pitkä ja ${b} m leveä. Mikä on lattian pinta-ala?`,rectFig(a,b,'m'),a*b,'m²',areaW(a,b,'m'),{mis:{[2*(a+b)]:'Laskit piirin. Lattian ala lasketaan kertomalla.'}})])()}
+function gUnitR(){const ar=Math.random()<.5,n=R(10,40);return MC(`Suorakulmion ${ar?'pinta-ala':'piiri'} on ${n} ___. Mikä yksikkö sopii?`,'',ar?'cm²':'cm',[ar?'cm':'cm²','kg'],ar?'Pinta-ala kertoo, montako 1 cm × 1 cm -neliötä kuvioon mahtuu, joten yksikkö on cm².':'Piiri on pituus (reunan pituus), joten yksikkö on cm.')}
+
+const TOP=[{id:'tk',n:'Kerrataan tasokuvioita',g:[gName,gCount,gRight,gNotPoly,()=>TF(pick(TF1)),gName]},
+{id:'ym',n:'Ympyrä',g:[gRD,gDR,gPart,gGridC,gCmpC,gHarp,()=>TF(pick(TF2))]},
+{id:'kp',n:'Tasokuvioista kappaleiksi',g:[gNet,gCubeNet,gFaces,gFaceShapes,()=>TF(pick(TF3)),gNet]},
+{id:'lu',n:'Kappaleiden luokittelu',g:[gSolidName,gObj,gRoll,gPoly,gGroup,gEV,gRiddle]},
+{id:'sy',n:'Symmetria suoran suhteen',g:[gPaint,gAxis,gNAx,gLetter,gPaint,gAxis]},
+{id:'ko',n:'Koordinatisto',g:[gRead,gClick,gLetAt,gCon,gRectD,gMove,gClick]},
+{id:'pa',n:'Pinta-alan käsite',g:[gCountA,gTri,gCmpA,gUnit,()=>TF(pick(TF7)),gCountA]},
+{id:'sp',n:'Suorakulmion pinta-ala ja piiri',g:[gArea,gPer,gSq,gInvA,gInvP,gGridR,gSit,gWord,gUnitR]}];
+
+/* ---------- Käyttöliittymä ---------- */
+const HAS=typeof document!=='undefined';
+if(!HAS)globalThis.TOP=TOP;
+if(HAS){
+const $=s=>document.querySelector(s),card=$('#card');
+let st={top:'all',slots:[],i:0,res:[],q:null,done:false,last:{}},store={stars:0,t:{}},streak=0,snd=true,ac=null;
+try{const o=JSON.parse(localStorage.getItem('geom4')||'{}');if(o&&typeof o==='object')store={stars:+o.stars||0,t:o.t||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem('geom4',JSON.stringify(store))}catch(e){}};
+const PRAISE=['Oikein!','Mahta&shy;vaa!','Huippua!','Loista&shy;vaa!','Hienoa!','Nappiin!','Upeaa!','Tosi hyvä!'];
+function stats(){$('#sStars').textContent=store.stars;$('#sStreak').textContent=streak}
+function topics(){$('#topics').innerHTML=[{id:'all',n:'Kaikki aiheet sekaisin'},...TOP].map(t=>{const s=store.t[t.id];return `<button class="chip${st.top===t.id?' on':''}" data-t="${t.id}" aria-pressed="${st.top===t.id}">${t.n}${s&&s[1]?`<small>${s[0]}/${s[1]}</small>`:''}</button>`}).join('')}
+function newRound(t){st.top=t;st.slots=t==='all'?[...shuf(TOP.map(x=>x.id)),...shuf(TOP.map(x=>x.id)).slice(0,2)]:Array(10).fill(t);st.i=0;st.res=[];topics();show()}
+function gen(tid){const tp=TOP.find(x=>x.id===tid),last=st.last[tid]||[];let i,g=0;do{i=R(0,tp.g.length-1)}while(last.includes(tp.g[i])&&g++<20);st.last[tid]=[...last,tp.g[i]].slice(-3);const q=tp.g[i]();q.tid=tid;return q}
+function show(){const q=st.q=gen(st.slots[st.i]);st.done=false;const tn=TOP.find(x=>x.id===q.tid).n;
+ const dots=st.slots.map((_,i)=>`<i class="${i<st.res.length?(st.res[i].ok?'ok':'no'):i===st.i?'now':''}"></i>`).join('');
+ let inp='';if(q.t==='mc')inp=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.h}</button>`).join('')}</div>`;
+ else if(q.t==='num')inp=`<form class="numrow" id="nf"><input id="n1" inputmode="numeric" autocomplete="off" aria-label="Vastaus"><span>${q.unit||''}</span><button class="go">Tarkista</button></form>`;
+ else if(q.t==='xy')inp=`<form class="numrow" id="nf"><span>(</span><label>x =<input class="xy" id="n1" inputmode="numeric" autocomplete="off"></label><span>,</span><label>y =<input class="xy" id="n2" inputmode="numeric" autocomplete="off"></label><span>)</span><button class="go">Tarkista</button></form>`;
+ else if(q.t==='click')inp=`<p class="hint">Napauta ruudukon viivojen risteyskohtaa.</p>`;
+ else inp=`<p class="hint">Napauta ruutuja akselin toisella puolella. Toinen napautus poistaa värin.</p><button class="go" id="pchk">Tarkista</button>`;
+ card.innerHTML=`<div class="bar"><div class="dots" aria-label="Tehtävä ${st.i+1}/10">${dots}</div><span class="tag">${tn} · ${st.i+1}/10</span></div><p class="q">${q.q}</p>
+ <div class="work${q.fig||q.t==='paint'?'':' nofig'}"><div class="fig" id="fig">${q.t==='paint'?paintSVG(q,false):q.fig}</div><div><div id="inp">${inp}</div><div class="fb" id="fb"></div></div></div>`;
+ const f=$('#n1');if(f&&matchMedia('(pointer:fine)').matches)f.focus()}
+const num=v=>{v=String(v).trim().replace(',','.');return v===''||isNaN(+v)?null:+v};
+function finish(ok,u,extra=''){const q=st.q;st.done=true;st.res.push({tid:q.tid,ok});const t=store.t[q.tid]=store.t[q.tid]||[0,0];t[1]++;if(ok){t[0]++;store.stars++;streak++}else streak=0;save();stats();topics();
+ card.querySelectorAll('#inp button,#inp input').forEach(e=>e.disabled=true);
+ if(q.fig2){const w=card.querySelector('.work');w.classList.remove('nofig');$('#fig').innerHTML=q.fig2(u)}else if(q.t==='paint')$('#fig').innerHTML=paintSVG(q,true);
+ const last=st.i===st.slots.length-1;
+ $('#fb').innerHTML=(ok?`<div class="good"><div class="stamp">${pick(PRAISE)}</div><p>+1 tähti${streak>=3?`<br>${streak} oikein putkeen!`:''}</p></div>`:`<div class="bad"><p class="h">Ei ihan. Oikea vastaus: ${q.ans}${q.unit&&q.t==='num'?' '+q.unit:''}</p>${extra?`<p>${extra}</p>`:''}<p>${q.why}</p></div>`)+`<button class="next" id="nx">${last?'Katso tulos':'Seuraava tehtävä'}</button>`;
+ if(ok){chime();fx(streak&&streak%5===0?'mega':pick(['confetti','stars','balloons','fireworks']))}
+ $('#nx').focus({preventScroll:!ok})}
+function summary(){const ok=st.res.filter(r=>r.ok).length,miss={};st.res.forEach(r=>{if(!r.ok)miss[r.tid]=(miss[r.tid]||0)+1});
+ const msg=ok===10?'Täydellinen kierros!':ok>=8?'Tosi hyvä! Olet hyvin valmis kokeeseen.':ok>=5?'Hyvä alku! Kertaa vielä alla olevia aiheita.':'Harjoittelu kannattaa! Jokainen kierros opettaa jotain uutta.';
+ const ks=Object.keys(miss);card.innerHTML=`<div class="sum"><p class="q" style="margin:0">Kierros valmis</p><p class="big">${ok}/10</p><p><b>${msg}</b></p>${ks.length?`<p>Näissä aiheissa kannattaa vielä harjoitella:</p><ul>${ks.map(k=>`<li><span>${TOP.find(x=>x.id===k).n} <small>(${miss[k]} väärin)</small></span><button class="ghost" data-t="${k}">Harjoittele</button></li>`).join('')}</ul>`:''}<button class="next" id="again">Uusi kierros</button></div>`;
+ if(ok>=8)fx('mega')}
+card.addEventListener('click',e=>{const q=st.q,b=e.target.closest('button,[data-k],.hit');if(!b)return;
+ if(b.id==='nx'){st.i++;st.i<st.slots.length?show():summary();window.scrollTo({top:card.offsetTop-80,behavior:'smooth'});return}
+ if(b.id==='again'){newRound(st.top);return}
+ if(b.dataset.t){newRound(b.dataset.t);return}
+ if(st.done)return;
+ if(b.classList.contains('opt')){const o=q.opts[+b.dataset.i];card.querySelectorAll('.opt').forEach((x,i)=>{if(q.opts[i].ok)x.classList.add('ok')});if(!o.ok)b.classList.add('no');finish(!!o.ok)}
+ else if(b.dataset.k){q.U.has(b.dataset.k)?q.U.delete(b.dataset.k):q.U.add(b.dataset.k);$('#fig').innerHTML=paintSVG(q,false)}
+ else if(b.id==='pchk'){if(!q.U.size){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}const ok=q.U.size===q.target.size&&[...q.U].every(k=>q.target.has(k));finish(ok)}
+ else if(b.classList.contains('hit')){const x=+b.dataset.x,y=+b.dataset.y,ok=x===q.x&&y===q.y;finish(ok,[x,y],!ok&&x===q.y&&y===q.x?SWP:'')}});
+card.addEventListener('submit',e=>{e.preventDefault();if(st.done)return;const q=st.q,a=num($('#n1').value);
+ if(q.t==='num'){if(a===null){$('#n1').classList.remove('shake');void $('#n1').offsetWidth;$('#n1').classList.add('shake');return}finish(a===q.ans,a,a!==q.ans&&q.mis&&q.mis[a]?q.mis[a]:'')}
+ else{const b=num($('#n2').value);if(a===null||b===null){const el=a===null?$('#n1'):$('#n2');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');el.focus();return}const ok=a===q.x&&b===q.y;finish(ok,[a,b],!ok&&a===q.y&&b===q.x?SWP:'')}});
+$('#topics').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)newRound(b.dataset.t)});
+$('#snd').addEventListener('click',e=>{snd=!snd;e.currentTarget.textContent=snd?'Ääni päällä':'Ääni pois';e.currentTarget.setAttribute('aria-pressed',snd)});
+function chime(){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.08;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.16,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+.4);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.45)})}catch(e){}}
+const cv=$('#fx'),cx=cv.getContext('2d'),COL=['#ff5a5f','#ffd23f','#3bb273','#3c8dde','#a05cff','#ff8c42'];let parts=[],running=false;
+function fx(kind){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ const r=($('#fig')||card).getBoundingClientRect(),ox=r.left+r.width/2,oy=Math.min(H*.6,Math.max(80,r.top+r.height/2));
+ const add=k=>{if(k==='confetti')for(let i=0;i<120;i++)parts.push({k:'c',x:ox,y:oy,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:pick(COL),t:0,life:150});
+  if(k==='stars')for(let i=0;i<45;i++)parts.push({k:'s',x:Math.random()*W,y:-Math.random()*H*.5-20,vx:(Math.random()-.5),vy:Math.random()*3+3,r:Math.random()*6,vr:(Math.random()-.5)*.2,z:Math.random()*8+8,c:pick(['#ffd23f','#ffb703','#ffe066']),t:0,life:260});
+  if(k==='balloons')for(let i=0;i<16;i++)parts.push({k:'b',x:Math.random()*W,y:H+40+Math.random()*H*.4,vx:0,vy:-(Math.random()*2+3),ph:Math.random()*6,z:Math.random()*10+20,c:pick(COL),t:0,life:400});
+  if(k==='fireworks')for(let j=0;j<4;j++){const fx0=W*(.15+.7*Math.random()),fy=H*(.15+.4*Math.random()),c=pick(COL),dl=j*14;for(let i=0;i<46;i++){const a=i/46*6.283,s=Math.random()*2+3;parts.push({k:'f',x:fx0,y:fy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c,t:-dl,life:70})}}};
+ if(kind==='mega'){add('confetti');add('fireworks');add('stars')}else add(kind);if(!running){running=true;requestAnimationFrame(tick)}}
+function star(x,y,r){cx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.closePath();cx.fill()}
+function tick(){const W=innerWidth,H=innerHeight;cx.clearRect(0,0,W,H);parts=parts.filter(p=>p.t<p.life&&p.y<H+80&&p.y>-H);
+ for(const p of parts){p.t++;if(p.t<0)continue;cx.globalAlpha=Math.min(1,(p.life-p.t)/30);cx.fillStyle=p.c;
+  if(p.k==='c'){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.cos(p.t*.2));cx.fillRect(-4,-6,8,12);cx.restore()}
+  else if(p.k==='s'){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);star(0,0,p.z);cx.restore()}
+  else if(p.k==='b'){p.y+=p.vy;p.x+=Math.sin(p.t*.04+p.ph)*.8;cx.beginPath();cx.ellipse(p.x,p.y,p.z*.8,p.z,0,0,6.283);cx.fill();cx.strokeStyle='#8a8a8a';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(p.x,p.y+p.z);cx.quadraticCurveTo(p.x+6,p.y+p.z+18,p.x,p.y+p.z+36);cx.stroke();cx.fillStyle='rgba(255,255,255,.45)';cx.beginPath();cx.ellipse(p.x-p.z*.3,p.y-p.z*.35,p.z*.18,p.z*.28,-.5,0,6.283);cx.fill()}
+  else{p.vy+=.05;p.vx*=.97;p.vy*=.97;p.x+=p.vx;p.y+=p.vy;cx.beginPath();cx.arc(p.x,p.y,2.6,0,6.283);cx.fill()}}
+ cx.globalAlpha=1;if(parts.length)requestAnimationFrame(tick);else{running=false;cx.clearRect(0,0,W,H)}}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&st.done&&$('#nx')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();$('#nx').click()}});
+stats();newRound('all');
+}
+}
+</script>
+</body>
+</html>
