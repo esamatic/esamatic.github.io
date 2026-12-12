@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestävät rakenteet</title>
+<meta name="claude:search" content="Interaktiivinen oppimissivu neljännen luokan ympäristötiedon kappaleesta Kestävät rakenteet. Oppilas kokeilee, miten perustukset pitävät talon paikallaan, miksi kolmio ei mene kasaan ja miksi ontto putki säästää materiaalia. Sivulla on lajittelupeli, kertausvisa ja malliavastaukset kirjan tehtäviin. Keltainen rakennustyömaan henkinen ulkoasu piirroskuvin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11161d);--ink:light-dark(#15191f,#eef1f4);--mut:light-dark(#4d5561,#aab3be);--yel:light-dark(#ffc21a,#3a2c05);--soft:light-dark(#fff6d4,#221c0a);--card:light-dark(#f5f3ee,#1a212b);--line:light-dark(#d9d4c8,#323a45);--red:light-dark(#d23a14,#ff7a52);--blue:light-dark(#1b5fd0,#7eadff);--ok:light-dark(#17763a,#6fd68f);--bad:light-dark(#b42318,#ff8a80);--sky:light-dark(#cfe7ff,#1a2b45);--soil:light-dark(#b9875a,#5a4029);--grass:light-dark(#56ad3b,#3c7d2a);--wall:#fffaf0;--steel:light-dark(#56636f,#9eabb8);--wood:light-dark(#f2d7a4,#d9bd88)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.5vw,44px)}h3{font-size:24px}
+p{margin:0 0 .8em;max-width:66ch}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.grid2{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+button{font:inherit;font-weight:800;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pri{background:var(--ink);color:var(--bg)}
+button:disabled{cursor:default;color:var(--ink);opacity:1}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Nunito,system-ui,sans-serif;font-weight:800}
+.lbl{font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--sky);stroke-width:5px;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d23a14"/></marker></defs></svg>
+
+<style>
+.hero{background:var(--yel)}
+.hero .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.kick{font-weight:800;margin-bottom:6px}
+h1{font-size:clamp(42px,7vw,72px)}
+.lead{font-size:19px}
+.pic{border-radius:22px;overflow:hidden;border:3px solid var(--ink);background:var(--sky)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a{color:var(--ink);font-weight:800;text-decoration:none;border:2px solid var(--ink);border-radius:99px;padding:6px 14px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+nav a:hover{background:var(--bg)}
+</style>
+<header class="band hero">
+ <div class="wrap grid2">
+  <div>
+   <div class="kick">Ympäristötieto, kappale 17</div>
+   <h1>Kestävät rakenteet</h1>
+   <p class="lead">Miksi silta ei romahda, kun rekka ajaa sen yli? Miksi talo ei kaadu myrskyssä? Rakentajilla on kolme tärkeää keinoa: <b>perustukset</b>, <b>kolmiot</b> ja <b>putket</b>. Tällä sivulla pääset kokeilemaan jokaista itse.</p>
+   <nav aria-label="Sivun osat">
+    <a href="#sanat">Tärkeät sanat</a><a href="#voimat">Voimat</a><a href="#perustukset">Perustukset</a><a href="#kolmio">Kolmio</a><a href="#putki">Putki</a><a href="#peli">Lajittelupeli</a><a href="#visa">Visa</a><a href="#koe">Kokeeseen</a>
+   </nav>
+  </div>
+  <div class="pic">
+   <svg viewBox="0 0 600 400" role="img" aria-label="Piirros: talo, jonka alla on betoniset perustukset ja katossa kolmioita. Taustalla kolmioista koottu nosturi. Liikennemerkin varsi ja voikukan varsi ovat putkia.">
+    <defs><linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#7d8996"/><stop offset=".45" stop-color="#eef2f5"/><stop offset="1" stop-color="#6f7a86"/></linearGradient></defs>
+    <rect width="600" height="290" fill="var(--sky)"/>
+    <path d="M0 250 Q120 200 260 240 T600 225 V290 H0z" fill="var(--grass)" opacity=".35"/>
+    <g stroke="var(--steel)" stroke-width="4" fill="none" opacity=".6" stroke-linejoin="round">
+     <path d="M345 290V68M365 290V68"/>
+     <polyline points="345,290 365,270 345,250 365,230 345,210 365,190 345,170 365,150 345,130 365,110 345,90 365,70"/>
+     <path d="M290 62H530M290 76H530"/>
+     <polyline points="290,76 305,62 320,76 335,62 350,76 365,62 380,76 395,62 410,76 425,62 440,76 455,62 470,76 485,62 500,76 515,62 530,76"/>
+     <path d="M500 76V135"/>
+    </g>
+    <rect x="288" y="78" width="26" height="22" fill="var(--steel)" opacity=".6"/>
+    <rect x="491" y="135" width="18" height="12" fill="var(--steel)" opacity=".7"/>
+    <text class="lbl" x="410" y="48" text-anchor="middle">nosturissa kolmioita</text>
+    <rect y="290" width="600" height="110" fill="var(--soil)"/>
+    <rect y="284" width="600" height="8" fill="var(--grass)"/>
+    <rect x="55" y="292" width="230" height="44" fill="#a3aab1" stroke="#5f676f" stroke-width="2"/>
+    <text x="170" y="320" text-anchor="middle" font-size="16" fill="#1f2328">perustukset</text>
+    <rect x="70" y="187" width="200" height="105" fill="var(--wall)" stroke="#3a3a3a" stroke-width="3"/>
+    <rect x="94" y="212" width="46" height="38" fill="#9fd0ff" stroke="#3a3a3a" stroke-width="3"/>
+    <rect x="190" y="226" width="40" height="66" fill="#8a5a33" stroke="#3a3a3a" stroke-width="3"/>
+    <polygon points="58,188 282,188 170,103" fill="var(--wood)"/>
+    <g stroke="#8a5a2b" stroke-width="6" stroke-linecap="round" fill="none"><path d="M58 188H282M170 103V188M170 188L114 145.5M170 188L226 145.5"/></g>
+    <polyline points="44,193 170,95 296,193" fill="none" stroke="var(--red)" stroke-width="12" stroke-linejoin="round"/>
+    <text class="lbl" x="170" y="84" text-anchor="middle">kolmiot katossa</text>
+    <rect x="435" y="178" width="11" height="112" fill="url(#met)"/>
+    <circle cx="440.5" cy="158" r="28" fill="#1f5fc9" stroke="#fff" stroke-width="4"/>
+    <path d="M440.5 176V144M430 154l10.5-12 10.5 12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="lbl" x="454" y="258">putki</text>
+    <path d="M556 290Q548 252 556 222" stroke="#4f9a31" stroke-width="6" fill="none"/>
+    <circle cx="556" cy="208" r="13" fill="#ffcf1f"/>
+    <circle cx="556" cy="208" r="20" fill="none" stroke="#f2b400" stroke-width="10" stroke-dasharray="3 2.5"/>
+    <text class="lbl" x="556" y="176" text-anchor="middle">ontto varsi</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<style>
+.words{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:20px}
+.word{background:var(--card);border-radius:18px;padding:20px 22px;border:2px solid var(--line)}
+.word h3{color:var(--red)}
+.word p{margin:0}
+</style>
+<section class="band" id="sanat">
+ <div class="wrap">
+  <h2>Kolme tärkeää sanaa</h2>
+  <p>Nämä sanat kannattaa osata kokeessa. Kaikki muu tällä sivulla auttaa ymmärtämään, mitä ne tarkoittavat.</p>
+  <div class="words">
+   <div class="word"><h3>Perustukset</h3><p>Rakennuksen <b>maata vasten tuleva osa</b>. Tehdään kestävästä materiaalista, kuten betonista. Kantaa koko rakennuksen painon ja estää sitä liikkumasta.</p></div>
+   <div class="word"><h3>Kolmiorakenne</h3><p><b>Kolmioiden käyttämistä</b> rakentamisessa. Kolmion sivut tukevat toisiaan, joten kolmio on kestävä. Käytetään katoissa, silloissa, nostureissa ja sähköpylväissä.</p></div>
+   <div class="word"><h3>Putkirakenne</h3><p><b>Putkien käyttämistä</b> rakentamisessa. Putki on kestävä, vaikka se on ontto. Koska se on sisältä tyhjä, se on kevyt ja säästää materiaalia.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.alt{background:var(--soft)}
+.forces{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin:18px 0 34px}
+.force{background:var(--bg);border-radius:16px;padding:14px 16px;border:2px solid var(--line)}
+.force svg{max-width:150px;margin-bottom:6px}
+.force b{display:block;font-size:19px}
+.then{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.then>div{background:var(--bg);border-radius:18px;padding:18px 20px;border:2px solid var(--line)}
+.then svg{max-width:280px;margin:4px 0 10px}
+</style>
+<section class="band alt" id="voimat">
+ <div class="wrap">
+  <h2>Rakennuksen pitää kestää monta voimaa</h2>
+  <p>Rakennukset suunnitellaan huolellisesti, jotta ne olisivat <b>turvallisia ja kestäviä</b>. Niiden pitää kestää voimat, joita <b>käyttäjät</b> ja <b>luonto</b> niihin kohdistavat. Punaiset nuolet näyttävät, mihin suuntaan voima työntää.</p>
+  <div class="forces">
+   <div class="force">
+    <svg viewBox="0 0 150 90" aria-hidden="true"><rect x="45" y="40" width="60" height="40" fill="var(--wall)" stroke="#3a3a3a" stroke-width="2"/><polygon points="38,42 112,42 75,14" fill="var(--red)"/><path d="M75 4V30" stroke="#d23a14" stroke-width="4" marker-end="url(#ah)"/><rect y="80" width="150" height="10" fill="var(--soil)"/></svg>
+    <b>Oma paino</b>Rakennus on raskas. Perustusten pitää kantaa se.
+   </div>
+   <div class="force">
+    <svg viewBox="0 0 150 90" aria-hidden="true"><path d="M5 60H145" stroke="var(--steel)" stroke-width="6"/><path d="M25 60V88M125 60V88" stroke="var(--steel)" stroke-width="6"/><rect x="55" y="38" width="44" height="18" rx="5" fill="var(--blue)"/><circle cx="65" cy="57" r="5" fill="#222"/><circle cx="90" cy="57" r="5" fill="#222"/><path d="M77 4V30" stroke="#d23a14" stroke-width="4" marker-end="url(#ah)"/></svg>
+    <b>Ajoneuvot</b>Sillan pitää kestää sen yli ajavat autot ja rekat.
+   </div>
+   <div class="force">
+    <svg viewBox="0 0 150 90" aria-hidden="true"><rect x="70" y="40" width="60" height="40" fill="var(--wall)" stroke="#3a3a3a" stroke-width="2"/><polygon points="63,42 137,42 100,14" fill="var(--red)"/><path d="M6 35H50M6 55H50M6 75H50" stroke="#d23a14" stroke-width="4" marker-end="url(#ah)"/><rect y="80" width="150" height="10" fill="var(--soil)"/></svg>
+    <b>Tuuli</b>Talo ei saa kaatua kovassakaan tuulessa.
+   </div>
+   <div class="force">
+    <svg viewBox="0 0 150 90" aria-hidden="true"><rect x="45" y="52" width="60" height="30" fill="var(--wall)" stroke="#3a3a3a" stroke-width="2"/><polygon points="36,54 114,54 75,26" fill="var(--red)"/><polyline points="38,48 75,20 112,48" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><polyline points="38,48 75,20 112,48" fill="none" stroke="#b9c4cf" stroke-width="1"/><path d="M50 0V22M100 0V22" stroke="#d23a14" stroke-width="4" marker-end="url(#ah)"/></svg>
+    <b>Lumi</b>Katon pitää kestää talvella lumen paino, ja katolla pitää voida kävellä.
+   </div>
+  </div>
+  <h3>Ennen ja nykyään</h3>
+  <div class="then">
+   <div>
+    <svg viewBox="0 0 280 120" aria-hidden="true"><g fill="#a7a097" stroke="#6f685f" stroke-width="2"><rect x="20" y="30" width="240" height="90"/><rect x="20" y="10" width="30" height="20"/><rect x="80" y="10" width="30" height="20"/><rect x="140" y="10" width="30" height="20"/><rect x="200" y="10" width="30" height="20"/></g><path d="M20 52H260M20 74H260M20 96H260M60 30V52M120 30V52M180 30V52M240 30V52M40 52V74M100 52V74M160 52V74M220 52V74M60 74V96M120 74V96M180 74V96M240 74V96M40 96V120M100 96V120M160 96V120M220 96V120" stroke="#6f685f" stroke-width="2"/></svg>
+    <b>Satoja vuosia sitten</b><br>Linnoista saatiin kestäviä, kun rakentamiseen käytettiin <b>paljon kiveä</b>. Muurit olivat paksuja ja raskaita.
+   </div>
+   <div>
+    <svg viewBox="0 0 280 120" aria-hidden="true"><g stroke="var(--steel)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M20 100H260M50 40H230"/><polyline points="20,100 50,40 80,100 110,40 140,100 170,40 200,100 230,40 260,100"/></g><rect x="10" y="100" width="20" height="20" fill="var(--line)"/><rect x="250" y="100" width="20" height="20" fill="var(--line)"/></svg>
+    <b>Nykyään</b><br>Osataan rakentaa kestäviä rakennuksia, joihin <b>ei tarvita niin paljon materiaalia</b>. Apuna ovat esimerkiksi kolmiot ja putket.
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.demo{background:var(--card);border-radius:22px;padding:clamp(14px,3vw,24px);border:2px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.msg{min-height:3.2em;margin:14px 0 0;font-weight:700;background:var(--bg);border-radius:12px;padding:10px 14px;border-left:6px solid var(--blue)}
+#hs{transition:transform 1.1s cubic-bezier(.5,0,.6,1)}
+#fnd,#wind,#wt{transition:opacity .4s}
+.steps{padding-left:1.3em;margin:0 0 .8em}
+.steps li{margin-bottom:6px}
+</style>
+<section class="band" id="perustukset">
+ <div class="wrap grid2">
+  <div>
+   <h2>Perustukset pitävät rakennuksen paikallaan</h2>
+   <p><b>Perustukset</b> ovat rakennuksen maata vasten tuleva osa. Ne tehdään kestävästä materiaalista, kuten <b>betonista</b>. Perustukset upotetaan usein maahan, jolloin rakennus kiinnittyy maan pintaan.</p>
+   <p>Perustuksilla on kaksi tehtävää:</p>
+   <ol class="steps">
+    <li>ne kantavat <b>koko rakennuksen painon</b></li>
+    <li>ne <b>estävät rakennusta liikkumasta</b>.</li>
+   </ol>
+   <p>Kokeile: poista talon perustukset ja katso, mitä tuuli ja talon oma paino saavat aikaan.</p>
+  </div>
+  <div class="demo">
+   <svg viewBox="0 0 420 260" role="img" aria-label="Talo maan päällä. Maan alla näkyvät betoniset perustukset, jos ne ovat käytössä.">
+    <rect width="420" height="192" fill="var(--sky)"/>
+    <g id="wind" opacity="0" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M10 80H90M30 120H110M10 160H95"/><path d="M80 70l12 10-12 10M100 110l12 10-12 10M85 150l12 10-12 10"/></g>
+    <g id="wt" opacity="0"><path d="M170 2V34M210 0V30M250 2V34" stroke="#d23a14" stroke-width="5" marker-end="url(#ah)"/><text class="lbl" x="290" y="24">paino</text></g>
+    <g id="hs">
+     <rect x="135" y="110" width="150" height="80" fill="var(--wall)" stroke="#3a3a3a" stroke-width="3"/>
+     <rect x="152" y="128" width="32" height="26" fill="#9fd0ff" stroke="#3a3a3a" stroke-width="3"/>
+     <rect x="228" y="140" width="28" height="50" fill="#8a5a33" stroke="#3a3a3a" stroke-width="3"/>
+     <polygon points="122,112 298,112 210,52" fill="var(--red)" stroke="#3a3a3a" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <rect y="190" width="420" height="70" fill="var(--soil)"/>
+    <rect y="186" width="420" height="6" fill="var(--grass)"/>
+    <text x="20" y="245" font-size="14" fill="#fff">pehmeä maa</text>
+    <g id="fnd"><rect x="122" y="190" width="176" height="46" fill="#a3aab1" stroke="#5f676f" stroke-width="2"/><text x="210" y="219" text-anchor="middle" font-size="15" fill="#1f2328">perustukset (betonia)</text></g>
+   </svg>
+   <div class="ctrl">
+    <button id="ftg" aria-pressed="true" class="pri">Perustukset: käytössä</button>
+    <button id="fw">Kova tuuli</button>
+    <button id="fp">Talon paino</button>
+   </div>
+   <p class="msg" id="fmsg" aria-live="polite">Talolla on perustukset. Kokeile tuulta tai painoa, ja poista sitten perustukset.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px;padding:0;list-style:none}
+.ex li{background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:700}
+.rng{display:grid;gap:4px;margin-top:12px}
+.rng label{font-weight:800}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.why{background:var(--bg);border-radius:16px;padding:16px 18px;border:2px solid var(--line);margin-top:16px}
+.why p:last-child{margin:0}
+</style>
+<section class="band alt" id="kolmio">
+ <div class="wrap">
+  <h2>Kolmio ei mene kasaan</h2>
+  <p><b>Kolmiorakenne</b> tarkoittaa kolmioiden käyttämistä rakentamisessa. Kolmion sivut tukevat toisiaan, ja siksi kolmiot ovat kestäviä. Alla on kolme kehikkoa, joissa on suorat sauvat ja kulmissa nastat. Nastojen kohdalla sauvat pääsevät kääntymään, mutta sauvat itse eivät veny. Työnnä kehikoita sivulta.</p>
+  <div class="demo">
+   <svg id="tsvg" viewBox="0 62 660 180" role="img" aria-label="Kolme kehikkoa: neliö, kolmio ja neliö, jossa on vinotuki. Kun niitä työnnetään sivulta, vain neliö kallistuu."></svg>
+   <div class="rng">
+    <label for="tr">Työnnä sivulta</label>
+    <input type="range" id="tr" min="0" max="100" value="60">
+   </div>
+   <p class="msg" id="tmsg" aria-live="polite"></p>
+  </div>
+  <div class="grid2" style="align-items:start;margin-top:8px">
+   <div class="why">
+    <h3>Miksi kolmio pysyy muodossaan?</h3>
+    <p>Kun kolmion kolmen sivun pituus on päätetty, kolmio voi olla vain yhdenlainen. Kulmat eivät pääse kääntymään, ellei jokin sivu veny tai katkea. Neliön kulmat taas kääntyvät kuin saranat, ja neliö lysähtää vinoksi.</p>
+    <p>Kun neliöön lisätään <b>vinotuki</b>, se jakautuu kahdeksi kolmioksi ja muuttuu jäykäksi.</p>
+   </div>
+   <div class="why">
+    <h3>Missä kolmioita käytetään?</h3>
+    <p>Talon katon pitää kestää talvella lumen paino, ja katolla pitää voida kävellä. Siksi <b>kattorakenteissa</b> käytetään usein kolmioita. Lisäksi kolmiot <b>säästävät materiaalia</b> verrattuna umpinaiseen rakenteeseen.</p>
+    <ul class="ex"><li>katot</li><li>sillat</li><li>nosturit</li><li>sähköpylväät</li><li>Eiffel-torni Pariisissa</li></ul>
+    <p><b>Kokeile kotona:</b> tee pillistä ja langasta tai tikuista ja muovailuvahasta neliö ja kolmio. Paina kulmasta. Kumpi pysyy muodossaan?</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.bars{display:grid;gap:14px;margin-top:6px}
+.bar b{display:flex;justify-content:space-between;gap:10px}
+.track{height:26px;background:var(--bg);border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;transition:width .25s}
+#bm{background:var(--steel)}#bs{background:var(--red)}
+.small{font-size:14px;color:var(--mut)}
+.koala{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:var(--soft);border-radius:18px;padding:18px 20px;margin-top:20px;border:2px solid var(--line)}
+.koala svg{width:90px}
+</style>
+<section class="band" id="putki">
+ <div class="wrap">
+  <h2>Putki on kevyt mutta kestävä</h2>
+  <div class="grid2">
+   <div>
+    <p><b>Putkirakenne</b> tarkoittaa putkien käyttämistä rakentamisessa. Putki on kestävä, vaikka se on ontto. Koska putki on sisältä tyhjä, se on myös <b>kevyt</b> ja <b>säästää paljon materiaalia</b>.</p>
+    <p>Miksi keskustan voi jättää tyhjäksi? Kun tankoa taivutetaan, eniten työtä tekevät sen <b>reunat</b>. Keskellä oleva aine auttaa vain vähän. Siksi sen voi jättää pois, ja tanko kestää silti melkein yhtä hyvin.</p>
+    <p>Putkia käytetään esimerkiksi näissä:</p>
+    <ul class="ex"><li>liikennemerkkien varret</li><li>polkupyörän runko</li><li>vesitornit</li></ul>
+    <p>Luonnossa monien kasvien varsi on putkimainen. Esimerkiksi <b>voikukan</b> ja <b>koiranputken</b> varsi on ontto putki.</p>
+   </div>
+   <div class="demo">
+    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px">
+     <svg viewBox="0 0 220 220" role="img" aria-label="Tangon poikkileikkaus. Mitä suurempi reikä keskellä, sitä enemmän se on putki."><circle cx="110" cy="110" r="96" fill="var(--steel)"/><circle id="hole" cx="110" cy="110" r="48" fill="var(--card)"/><text class="lbl" id="pl" x="110" y="215" text-anchor="middle" style="stroke:var(--card)">putki läpileikattuna</text></svg>
+     <div class="bars">
+      <div class="bar"><b><span>Materiaalia kuluu</span><span id="vm"></span></b><div class="track"><div class="fill" id="bm"></div></div></div>
+      <div class="bar"><b><span>Kestää taivutusta</span><span id="vs"></span></b><div class="track"><div class="fill" id="bs"></div></div></div>
+     </div>
+    </div>
+    <div class="rng">
+     <label for="hol">Kuinka ontto?</label>
+     <input type="range" id="hol" min="0" max="70" step="10" value="50">
+    </div>
+    <p class="msg" id="pmsg" aria-live="polite"></p>
+    <p class="small">Vertailukohta (100 %) on yhtä paksu umpinainen tanko. Luvut on laskettu taivutuksen kaavalla ympyrän muotoiselle tangolle ja putkelle.</p>
+   </div>
+  </div>
+  <div class="koala">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="22" cy="30" r="18" fill="#9aa2a8"/><circle cx="78" cy="30" r="18" fill="#9aa2a8"/><circle cx="22" cy="30" r="9" fill="#e7c9c4"/><circle cx="78" cy="30" r="9" fill="#e7c9c4"/><ellipse cx="50" cy="55" rx="32" ry="30" fill="#b3bac0"/><ellipse cx="50" cy="62" rx="9" ry="12" fill="#3b3f44"/><circle cx="37" cy="48" r="4" fill="#222"/><circle cx="63" cy="48" r="4" fill="#222"/></svg>
+   <div>
+    <h3>Koala kysyy: miten vesitornit toimivat?</h3>
+    <p>Vesitornin yläosassa on iso vesisäiliö. Pumput nostavat vettä säiliöön. Koska säiliö on korkealla, vesi virtaa painovoiman avulla putkia pitkin alas koteihin, ja hanasta tulee vettä kunnon paineella. Säiliössä on myös varastoa niitä hetkiä varten, kun vettä käytetään paljon. Monen vesitornin jalka on putkimainen: kestävä, mutta materiaalia säästävä.</p>
+    <p style="margin:0"><b>Kokeile kotona:</b> rullaa kolme paperiarkkia putkiksi ja teippaa ne. Laita putket pystyyn ja pinoa kirjoja niiden päälle varovasti. Litteänä sama paperi ei kannattele mitään.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.score{font-weight:800;font-size:20px;margin-bottom:14px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.it{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.it b{font-size:19px}
+.it .bt{display:flex;gap:8px;flex-wrap:wrap}
+.it .bt button{flex:1}
+.it.ok{border-color:var(--ok)}.it.no{border-color:var(--bad)}
+.fb{margin:0;font-weight:700}
+.it.ok .fb{color:var(--ok)}.it.no .fb{color:var(--bad)}
+</style>
+<section class="band alt" id="peli">
+ <div class="wrap">
+  <h2>Lajittelupeli: kolmio vai putki?</h2>
+  <p>Mikä rakenne näissä on tärkein? Valitse jokaiselle oikea vaihtoehto.</p>
+  <div class="score" id="sscore" aria-live="polite"></div>
+  <div class="cards" id="sort"></div>
+  <p style="margin-top:16px"><button id="sreset">Pelaa uudestaan</button></p>
+ </div>
+</section>
+
+<style>
+.qs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.q{background:var(--card);border-radius:16px;padding:16px 18px;border:2px solid var(--line)}
+.q h3{font-family:Nunito,system-ui,sans-serif;font-size:18px;line-height:1.35}
+.q .op{display:grid;gap:8px}
+.q .op button{text-align:left;font-weight:700;border-color:var(--line)}
+.q .op button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.q .op button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.q .fb{margin-top:10px;font-weight:400}
+</style>
+<section class="band" id="visa">
+ <div class="wrap">
+  <h2>Kertausvisa</h2>
+  <p>Vastaa kysymyksiin. Näet heti, menikö oikein, ja saat lyhyen selityksen.</p>
+  <div class="score" id="qscore" aria-live="polite"></div>
+  <div class="qs" id="quiz"></div>
+  <p style="margin-top:16px"><button id="qreset">Tyhjennä vastaukset</button></p>
+ </div>
+</section>
+
+<style>
+.koe{background:var(--ink);color:var(--bg)}
+.koe .rem{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:18px 0 30px}
+.koe .rem div{background:var(--yel);color:var(--ink);border-radius:16px;padding:16px 18px;font-weight:800;font-size:19px;line-height:1.35}
+details{background:color-mix(in srgb,var(--bg) 8%,transparent);border:2px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:14px;padding:4px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+details p,details ul{margin:4px 0 12px}
+details li{margin-bottom:4px}
+</style>
+<section class="band koe" id="koe">
+ <div class="wrap">
+  <h2>Kokeeseen: muista nämä</h2>
+  <div class="rem">
+   <div>Rakennukset tehdään turvallisiksi ja kestäviksi.</div>
+   <div>Putkirakenne ja kolmiorakenne ovat kestäviä.</div>
+   <div>Rakentamisessa käytetään rakenteita, jotka säästävät materiaaleja.</div>
+  </div>
+  <h3>Kirjan tehtävät ja malliavastaukset</h3>
+  <p>Yritä vastata ensin itse, ja avaa vasta sitten malliavastaus.</p>
+  <details><summary>1. Mitä perustukset tarkoittavat?</summary><p>Perustukset ovat rakennuksen maata vasten tuleva osa. Ne tehdään kestävästä materiaalista, kuten betonista, ja upotetaan usein maahan. Ne kantavat koko rakennuksen painon ja estävät rakennusta liikkumasta.</p></details>
+  <details><summary>2a. Miksi rakennukset suunnitellaan huolellisesti?</summary><p>Jotta ne olisivat turvallisia ja kestäviä. Niiden pitää kestää voimat, joita käyttäjät ja luonto niihin kohdistavat. Esimerkiksi sillan pitää kestää sen yli ajavat ajoneuvot, eivätkä talot saa kaatua kovassakaan tuulessa.</p></details>
+  <details><summary>2b. Miksi kolmiot ovat kestäviä?</summary><p>Koska kolmion sivut tukevat toisiaan.</p></details>
+  <details><summary>2c. Mitä tarkoittaa putkirakenne?</summary><p>Putkien käyttämistä rakentamisessa. Putki on kestävä, vaikka se on ontto. Koska putki on sisältä tyhjä, se on kevyt ja säästää paljon materiaalia.</p></details>
+  <details><summary>3. Miten rakennuksista on tehty kestäviä ennen ja nykyään?</summary><p><b>Ennen:</b> satoja vuosia sitten linnoista saatiin kestäviä käyttämällä paljon kiveä. <b>Nykyään:</b> rakennukset suunnitellaan huolellisesti, ja niissä käytetään kestäviä perustuksia sekä kestäviä rakenteita, kuten kolmioita ja putkia. Siksi materiaalia tarvitaan vähemmän.</p></details>
+  <details><summary>4. Missä kirjan kuvissa on putkia ja missä kolmioita?</summary>
+   <ul><li><b>Kolmioita:</b> teräksinen silta, nosturit ja Eiffel-torni. Katso myös talon puurunkoa: löydätkö vinoja tukia, jotka muodostavat kolmioita?</li>
+   <li><b>Putkia:</b> liikennemerkin varsi, vesitorni ja voikukan varsi.</li>
+   <li><b>Varo ansaa:</b> hirvivaroitusmerkin kilpi on kolmion muotoinen, mutta kolmiorakenne tarkoittaa kolmioista koottua tukirakennetta, kuten sillassa. Merkin varsi on putki.</li></ul></details>
+  <details><summary>5. Ideoita lähiympäristöstä</summary>
+   <ul><li><b>Kolmiorakenne:</b> talon katto, keinutelineen A-kirjaimen muotoiset jalat, polkupyörän runko, nosturi työmaalla, suuret sähköpylväät.</li>
+   <li><b>Putkirakenne:</b> liikennemerkin varsi, katulampun pylväs, polkupyörän runko, monen metallituolin jalat, pilli, voikukan varsi.</li></ul></details>
+ </div>
+</section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+
+/* Perustukset */
+const hs = $('#hs'), fnd = $('#fnd'), wind = $('#wind'), wt = $('#wt'), fmsg = $('#fmsg'), ftg = $('#ftg');
+let hasF = true, tmr = 0;
+const reset = () => { clearTimeout(tmr); hs.style.transform = ''; wind.style.opacity = 0; wt.style.opacity = 0; };
+const setF = v => {
+  hasF = v; reset();
+  fnd.style.opacity = v ? 1 : 0;
+  ftg.setAttribute('aria-pressed', v);
+  ftg.classList.toggle('pri', v);
+  ftg.textContent = v ? 'Perustukset: käytössä' : 'Perustukset: poistettu';
+  fmsg.textContent = v ? 'Perustukset ovat taas paikallaan. Kokeile tuulta tai painoa.' : 'Perustukset on poistettu, ja talo on suoraan pehmeän maan päällä. Mitä nyt tapahtuu?';
+};
+const act = (fn) => { reset(); tmr = setTimeout(fn, 60); };
+ftg.addEventListener('click', () => setF(!hasF));
+$('#fw').addEventListener('click', () => act(() => {
+  wind.style.opacity = 1;
+  hs.style.transformOrigin = '285px 190px';
+  if (hasF) {
+    hs.style.transform = 'rotate(0.8deg)';
+    tmr = setTimeout(() => { hs.style.transform = ''; }, 500);
+    fmsg.textContent = 'Talo pysyi paikallaan. Se on kiinni perustuksissa, jotka on upotettu maahan.';
+  } else {
+    hs.style.transform = 'translate(55px,0) rotate(16deg)';
+    fmsg.textContent = 'Talo liukui ja kallistui! Ilman perustuksia mikään ei pidä sitä paikallaan.';
+  }
+}));
+$('#fp').addEventListener('click', () => act(() => {
+  wt.style.opacity = 1;
+  hs.style.transformOrigin = '210px 190px';
+  if (hasF) {
+    fmsg.textContent = 'Kestävät betoniperustukset kantavat koko talon painon. Talo pysyy suorassa.';
+  } else {
+    hs.style.transform = 'translate(0,24px) rotate(-6deg)';
+    fmsg.textContent = 'Talo painui vinoon pehmeään maahan, koska mikään ei kantanut sen painoa tasaisesti.';
+  }
+}));
+
+/* Kolmio */
+const tsvg = $('#tsvg'), tr = $('#tr'), tmsg = $('#tmsg');
+const L = 110, Y = 190;
+const ln = (a, b, c) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c || 'var(--steel)'}" stroke-width="8" stroke-linecap="round"/>`;
+const pin = p => `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
+const poly = (ps, f) => `<polygon points="${ps.map(p => p.join(',')).join(' ')}" fill="${f}"/>`;
+const arrow = (p, len) => len < 3 ? '' : `<path d="M${p[0] - 14 - len} ${p[1]}H${p[0] - 14}" stroke="#d23a14" stroke-width="5" marker-end="url(#ah)"/>`;
+const ground = x => `<rect x="${x - 22}" y="${Y + 6}" width="${L + 44}" height="10" rx="3" fill="var(--line)"/>`;
+const cap = (x, t) => `<text x="${x + L / 2}" y="${Y + 42}" text-anchor="middle" font-size="18" fill="var(--ink)">${t}</text>`;
+const tri = 'color-mix(in srgb, #ffc21a 45%, transparent)';
+function drawT() {
+  const p = +tr.value, th = p / 100 * 0.6, len = p * 0.5;
+  const s = Math.sin(th), c = Math.cos(th);
+  let x = 55, out = '';
+  const A = [x, Y], B = [x + L, Y], C = [x + L + L * s, Y - L * c], D = [x + L * s, Y - L * c];
+  out += ground(x) + ln(A, B) + ln(B, C) + ln(C, D) + ln(D, A) + [A, B, C, D].map(pin).join('') + arrow(D, len) + cap(x, 'Neliö');
+  x = 275;
+  const A2 = [x, Y], B2 = [x + L, Y], T = [x + L / 2, Y - 96];
+  out += ground(x) + poly([A2, B2, T], tri) + ln(A2, B2) + ln(B2, T) + ln(T, A2) + [A2, B2, T].map(pin).join('') + arrow(T, len) + cap(x, 'Kolmio');
+  x = 495;
+  const A3 = [x, Y], B3 = [x + L, Y], C3 = [x + L, Y - L], D3 = [x, Y - L];
+  out += ground(x) + poly([A3, B3, C3, D3], tri) + ln(A3, B3) + ln(B3, C3) + ln(C3, D3) + ln(D3, A3) + ln(A3, C3, 'var(--red)') + [A3, B3, C3, D3].map(pin).join('') + arrow(D3, len) + cap(x, 'Neliö + vinotuki');
+  tsvg.innerHTML = out;
+  tmsg.textContent = p < 3
+    ? 'Vedä liukusäädintä, niin työnnät kaikkia kolmea kehikkoa yhtä kovaa.'
+    : 'Neliö kallistuu vinoksi, vaikka yksikään sauva ei veny. Kolmio ja vinotuettu neliö pysyvät täsmälleen samanmuotoisina.';
+}
+tr.addEventListener('input', drawT);
+drawT();
+
+/* Putki */
+const hol = $('#hol'), hole = $('#hole');
+function drawP() {
+  const k = +hol.value / 100;
+  const m = Math.round((1 - k ** 2) * 100), st = Math.round((1 - k ** 4) * 100);
+  hole.setAttribute('r', 96 * k);
+  $('#pl').textContent = k === 0 ? 'umpinainen tanko' : 'putki läpileikattuna';
+  $('#vm').textContent = m + ' %'; $('#vs').textContent = st + ' %';
+  $('#bm').style.width = m + '%'; $('#bs').style.width = st + '%';
+  $('#pmsg').textContent = k === 0
+    ? 'Tämä on umpinainen tanko. Vedä säädintä, niin teet siitä putken.'
+    : `Putki käyttää ${m} % materiaalista, mutta kestää taivutusta ${st} % siitä, mitä umpinainen tanko. Materiaali vähenee paljon nopeammin kuin kestävyys.`;
+}
+hol.addEventListener('input', drawP);
+drawP();
+
+/* Lajittelupeli */
+const items = [
+  ['Talon kattoristikko', 'k', 'Katon pitää kestää lumen paino, siksi siinä on kolmioita.'],
+  ['Liikennemerkin varsi', 'p', 'Varsi on putki: kestävä, kevyt ja materiaalia säästävä.'],
+  ['Teräksinen silta', 'k', 'Sillan teräspalkit on koottu kolmioiksi.'],
+  ['Voikukan varsi', 'p', 'Voikukan varsi on ontto putki.'],
+  ['Nosturi', 'k', 'Nosturin pitkä puomi ja torni on koottu kolmioista.'],
+  ['Vesitorni', 'p', 'Monen vesitornin jalka on putkimainen.'],
+  ['Eiffel-torni', 'k', 'Eiffel-tornissa on käytetty kolmiorakennetta.'],
+  ['Koiranputken varsi', 'p', 'Nimikin sen kertoo: varsi on ontto putki.'],
+  ['Suuri sähköpylväs', 'k', 'Voimalinjojen teräspylväät on koottu kolmioista.'],
+  ['Polkupyörän runko', 'b', 'Molemmat! Runko on tehty putkista, ja putket on liitetty toisiinsa kolmioiksi.']
+];
+const sort = $('#sort'), sscore = $('#sscore');
+let sOk = 0, sDone = 0;
+const sScore = () => { sscore.textContent = sDone ? `Oikein ${sOk} / ${sDone} (yhteensä ${items.length})` : `Lajiteltavana ${items.length} kohdetta.`; };
+function drawS() {
+  sOk = 0; sDone = 0;
+  sort.innerHTML = items.map((it, i) => `<div class="it" id="it${i}"><b>${it[0]}</b><div class="bt"><button data-i="${i}" data-a="k">Kolmio</button><button data-i="${i}" data-a="p">Putki</button></div><p class="fb"></p></div>`).join('');
+  sScore();
+}
+sort.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.i, it = items[i], card = $('#it' + i);
+  if (card.classList.contains('ok') || card.classList.contains('no')) return;
+  const right = it[1] === 'b' || it[1] === b.dataset.a;
+  card.classList.add(right ? 'ok' : 'no');
+  card.querySelectorAll('button').forEach(x => x.disabled = true);
+  card.querySelector('.fb').textContent = (right ? 'Oikein! ' : 'Ei aivan. ') + it[2];
+  sDone++; if (right) sOk++;
+  sScore();
+});
+$('#sreset').addEventListener('click', drawS);
+drawS();
+
+/* Visa */
+const qs = [
+  ['Mitä perustukset ovat?', ['Katon kolmiot', 'Rakennuksen maata vasten tuleva osa', 'Seinien sisällä olevat putket'], 1, 'Perustukset ovat rakennuksen maata vasten tuleva osa.'],
+  ['Mistä perustukset tehdään usein?', ['Betonista', 'Pahvista', 'Lasista'], 0, 'Perustukset tehdään kestävästä materiaalista, kuten betonista.'],
+  ['Mitkä kaksi asiaa perustusten pitää tehdä?', ['Pitää talo lämpimänä ja kuivana', 'Kantaa rakennuksen paino ja estää sen liikkuminen', 'Johtaa vesi ja sähkö taloon'], 1, 'Perustusten pitää kestää koko rakennuksen paino ja estää rakennuksen liikkuminen.'],
+  ['Miksi kolmio on kestävä?', ['Siinä on paljon kulmia', 'Se on aina tehty teräksestä', 'Sen sivut tukevat toisiaan'], 2, 'Kolmion sivut tukevat toisiaan, eikä sen muoto pääse muuttumaan.'],
+  ['Miksi talon katossa käytetään usein kolmioita?', ['Katon pitää kestää lumen paino', 'Kolmiot pitävät sateen ulkona', 'Kolmiot tekevät katosta painavamman'], 0, 'Katon pitää kestää talvella lumen paino, ja katolla pitää voida kävellä.'],
+  ['Missä käytetään kolmiorakennetta?', ['Voikukan varressa', 'Nostureissa', 'Liikennemerkin varressa'], 1, 'Kolmioita käytetään esimerkiksi nostureissa, silloissa ja sähköpylväissä.'],
+  ['Miksi putki on kevyt?', ['Se on sisältä tyhjä', 'Se on aina muovia', 'Se on hyvin lyhyt'], 0, 'Putki on ontto, joten siinä on vähemmän materiaalia.'],
+  ['Missä luonnossa on putkirakenne?', ['Kivessä', 'Hiekassa', 'Voikukan varressa'], 2, 'Voikukan ja koiranputken varsi on ontto putki.'],
+  ['Miten linnoista saatiin kestäviä satoja vuosia sitten?', ['Käyttämällä paljon kiveä', 'Käyttämällä onttoja putkia', 'Rakentamalla ne puusta'], 0, 'Linnoissa käytettiin paljon kiveä. Nykyään kestäviin rakennuksiin ei tarvita niin paljon materiaalia.'],
+  ['Mitä hyötyä kolmio- ja putkirakenteista on?', ['Niihin tarvitaan enemmän materiaalia', 'Ne ovat kestäviä ja säästävät materiaalia', 'Ne ovat kestäviä vain kesällä'], 1, 'Kolmiot ja putket ovat kestäviä ja säästävät materiaalia.']
+];
+const quiz = $('#quiz'), qscore = $('#qscore');
+let qOk = 0, qDone = 0;
+const qScore = () => { qscore.textContent = qDone ? `Oikein ${qOk} / ${qDone} (kysymyksiä ${qs.length})` : `Kysymyksiä ${qs.length}.`; };
+function drawQ() {
+  qOk = 0; qDone = 0;
+  quiz.innerHTML = qs.map((q, i) => `<div class="q" id="q${i}"><h3>${i + 1}. ${q[0]}</h3><div class="op">${q[1].map((o, j) => `<button data-q="${i}" data-j="${j}">${o}</button>`).join('')}</div><p class="fb"></p></div>`).join('');
+  qScore();
+}
+quiz.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.q, j = +b.dataset.j, q = qs[i], box = $('#q' + i);
+  if (box.dataset.done) return;
+  box.dataset.done = 1;
+  const btns = box.querySelectorAll('button');
+  btns.forEach(x => x.disabled = true);
+  btns[q[2]].classList.add('r');
+  if (j !== q[2]) b.classList.add('w');
+  const fb = box.querySelector('.fb');
+  fb.textContent = (j === q[2] ? 'Oikein! ' : 'Ei aivan. ') + q[3];
+  qDone++; if (j === q[2]) qOk++;
+  qScore();
+});
+$('#qreset').addEventListener('click', drawQ);
+drawQ();
+}
+</script>
+</body>
+</html>
